@@ -104,6 +104,7 @@ main{padding:12px 14px 60px}
 .mk{background:#fff7e0;border:1.5px solid #f0d78c;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.55}
 .scout{background:#eef6ef;border:1.5px solid #bcdcc2;border-radius:10px;padding:7px 10px;font-size:13px;margin-top:4px}
 .sk-chips{display:flex;flex-wrap:wrap;gap:5px}
+.treewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}.treewrap>.tree{width:max-content;min-width:100%}
 </style>
 </head>
 <body>
@@ -189,25 +190,28 @@ function recipeHTML(m,idx,path,depth,auto){
   }else if(r.t==="O"){
     body=`<div class="other">📦 ${esc(r.x)}</div>`;
   }else if(r.t==="S"){
-    body=`<ul>${r.p.map(p=>`<li data-name="${esc(p)}">${nodeHTML(p,{path:p2})}${auto&&depth<4&&BY[p]&&!p2.has(p)&&BY[p].rs.some(x=>x.t!=="O")?subHTML(BY[p],p2,depth+1,auto):""}</li>`).join("")}</ul>${r.n?`<div class="note" style="margin:2px 0 0 18px">※ 배합 후 ${esc(r.n)} 필요</div>`:""}`;
+    body=`<ul>${r.p.map(p=>`<li data-name="${esc(p)}">${nodeHTML(p,{path:p2})}${autoSub(p,p2,depth,auto)}</li>`).join("")}</ul>${r.n?`<div class="note" style="margin:2px 0 0 18px">※ 배합 후 ${esc(r.n)} 필요</div>`:""}`;
   }else if(r.t==="Q"){
     const [a,b,c,d]=r.p;
-    body=`<ul><li><div class="node fam"><span class="note">부모① (아무 몬스터)</span></div><ul><li data-name="${esc(a)}">${nodeHTML(a,{path:p2})}</li><li data-name="${esc(b)}">${nodeHTML(b,{path:p2})}</li></ul></li><li><div class="node fam"><span class="note">부모② (아무 몬스터)</span></div><ul><li data-name="${esc(c)}">${nodeHTML(c,{path:p2})}</li><li data-name="${esc(d)}">${nodeHTML(d,{path:p2})}</li></ul></li></ul><div class="note" style="margin:2px 0 0 18px">※ 조부모 4마리만 맞으면 돼요</div>`;
+    body=`<ul><li><div class="node fam"><span class="note">부모① (아무 몬스터)</span></div><ul><li data-name="${esc(a)}">${nodeHTML(a,{path:p2})}${autoSub(a,p2,depth,auto)}</li><li data-name="${esc(b)}">${nodeHTML(b,{path:p2})}${autoSub(b,p2,depth,auto)}</li></ul></li><li><div class="node fam"><span class="note">부모② (아무 몬스터)</span></div><ul><li data-name="${esc(c)}">${nodeHTML(c,{path:p2})}${autoSub(c,p2,depth,auto)}</li><li data-name="${esc(d)}">${nodeHTML(d,{path:p2})}${autoSub(d,p2,depth,auto)}</li></ul></li></ul><div class="note" style="margin:2px 0 0 18px">※ 조부모 4마리만 맞으면 돼요</div>`;
   }
   return alts+body;
 }
+let AUTO_N=0;
+function autoSub(p,p2,depth,auto){return auto&&BY[p]&&!p2.has(p)&&BY[p].rs.some(x=>x.t!=="O")&&AUTO_N++<4000?subHTML(BY[p],p2,depth+1,auto):""}
 function firstIdx(m){const i=m.rs.findIndex(r=>r.t==="S"||r.t==="Q");return i>=0?i:Math.max(0,m.rs.findIndex(r=>r.t!=="O"))}
 function subHTML(m,path,depth,auto){return `<div class="sub" data-of="${esc(m.n)}" data-idx="${firstIdx(m)}">${recipeHTML(m,firstIdx(m),path,depth,auto)}</div>`}
 function pathOf(el){const s=new Set();let li=el.closest("li");while(li){if(li.dataset.name)s.add(li.dataset.name);li=li.parentElement.closest("li")}s.add(cur);return s}
 function open(name,auto){
+  AUTO_N=0;
   const m=BY[name];cur=name;
   const uses=[...(USES[name]||[])].map(n=>BY[n]).sort((a,b)=>RANKS.indexOf(a.r)-RANKS.indexOf(b.r));
   panel.innerHTML=`<div class="ph">${rk(m.r)}<h2>${esc(m.n)}</h2>${fm(m.f)}<button class="x" title="닫기">×</button></div>
   <div class="pb">
-   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn" id="all">🌳 재료 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a></div>
+   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn" id="all">🌳 맨 아래까지 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a></div>
    <div class="sec">배합 방법</div>
-   <ul class="tree"><li><div class="node root"><b>${esc(m.n)}</b>${fm(m.f)}${rk(m.r)}</div>
-     <div class="sub" data-of="${esc(m.n)}" data-idx="${firstIdx(m)}">${recipeHTML(m,firstIdx(m),new Set(),1,!!auto)}</div></li></ul>
+   <div class="treewrap"><ul class="tree"><li><div class="node root"><b>${esc(m.n)}</b>${fm(m.f)}${rk(m.r)}</div>
+     <div class="sub" data-of="${esc(m.n)}" data-idx="${firstIdx(m)}">${recipeHTML(m,firstIdx(m),new Set(),1,!!auto)}</div></li></ul></div>
    ${SCOUT[name]?`<div class="sec">스카우트 장소</div><div class="scout">📍 ${esc(SCOUT[name])}</div>`:""}
    ${(MSK[name]||[]).length?`<div class="sec">가진 스킬</div><div class="sk-chips">${MSK[name].map(x=>`<button class="row" style="width:auto" data-skill="${esc(x)}"><span class="kt ${SBY[x].t}">${KLAB[SBY[x].t]}</span><span class="nm">${esc(x)}</span></button>`).join("")}</div>`:""}
    <div class="sec">이 몬스터로 만들 수 있는 것 (${uses.length})</div>
