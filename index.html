@@ -246,7 +246,7 @@ panel.onclick=e=>{
   const t=e.target;
   if(t.closest(".x"))return close();
   if(t.id==="mk"){made.has(cur)?made.delete(cur):made.add(cur);saveMade();render();return open(cur)}
-  if(t.id==="all"){const n=cur;openViewer(n);vState.lim=99;vwRender();requestAnimationFrame(vwFit);return}
+  if(t.id==="all")return openViewer(cur);
   if(t.id==="vwOpen")return openViewer(cur);
   const sk=t.closest("[data-skill]");if(sk)return openSkill(sk.dataset.skill);
   const o=t.closest("[data-open]");if(o)return open(o.dataset.open);
@@ -308,7 +308,7 @@ const VW={UW:200,RH:74,BUDGET:2500};
 let vState=null;
 (function(){
   const d=document.createElement("div");d.id="vw";
-  d.innerHTML=`<div class="vw-bar"><b id="vwTitle"></b><span id="vwAlts" class="vw-alts"></span><span class="vw-alts"><button data-lim="2">2대</button><button data-lim="3">3대</button><button data-lim="5">5대</button><button data-lim="99">전부</button></span><span class="vw-sp"></span>
+  d.innerHTML=`<div class="vw-bar"><b id="vwTitle"></b><span id="vwAlts" class="vw-alts"></span><span class="vw-alts"><button data-lim="2">2대</button><button data-lim="3">3대</button></span><span class="vw-sp"></span>
   <button data-z="-">－</button><button data-z="+">＋</button><button data-z="fit">맞춤</button><button data-z="x" class="vw-x">✕</button></div>
   <div class="vw-stage" id="vwStage"><div class="vw-world" id="vwWorld"></div></div>
   <div class="vw-hint">끌어서 이동 · 두 손가락/휠로 확대 · 카드 누르면 접기/펼치기 · ⇄ 다른 배합법</div>`;
@@ -378,7 +378,7 @@ function vwFit(){const sg=document.getElementById("vwStage");const[a,b,c,d]=vwBo
 function vwApply(){const v=vState.v;document.getElementById("vwWorld").style.transform=`translate(${v.x}px,${v.y}px) scale(${v.s})`}
 function vwZoom(f,cx,cy){const v=vState.v;const ns=Math.min(3,Math.max(0.08,v.s*f));v.x=cx-(cx-v.x)*ns/v.s;v.y=cy-(cy-v.y)*ns/v.s;v.s=ns;vwApply()}
 function openViewer(name){
-  vState={lim:3,root:name,alt:new Map(),open:new Set(),closed:new Set(),v:{x:0,y:0,s:1}};
+  vState={lim:2,root:name,alt:new Map(),open:new Set(),closed:new Set(),v:{x:0,y:0,s:1}};
   close();document.getElementById("vwTitle").textContent=name+" 배합도";
   document.getElementById("vw").classList.add("show");document.body.style.overflow="hidden";
   vwRender();requestAnimationFrame(vwFit);
