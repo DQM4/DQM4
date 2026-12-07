@@ -36,8 +36,13 @@ main{padding:12px 14px 60px}
 .row .nm{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row.made .nm::after{content:" ✔";color:var(--accent);font-size:12px}
 .rk{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;font-weight:800;font-size:13px;color:#fff;background:#999;flex:none;font-family:Georgia,serif}
-.rk.X{background:linear-gradient(135deg,#e14b8a,#7b4be1,#2fa3e1)}.rk.S{background:#c9a227}.rk.A{background:#e0742a}.rk.B{background:#c2483f}
-.rk.C{background:#7d55b8}.rk.D{background:#3f7fc2}.rk.E{background:#3c9c78}.rk.F{background:#7a8d4a}.rk.G{background:#8f8576}
+.rk.X{background:linear-gradient(135deg,#ff4f9a,#8b5cf6,#22b8f0,#34d399);box-shadow:0 0 0 1.5px #fff,0 0 8px rgba(139,92,246,.75)}
+.rk.S{background:linear-gradient(160deg,#ffe27a,#d4a017 55%,#a87708);color:#4a3300;box-shadow:0 0 0 1.5px #fff3c4,0 0 7px rgba(212,160,23,.7)}
+.rk.A{background:linear-gradient(160deg,#ff7a45,#d9461b);box-shadow:0 0 4px rgba(217,70,27,.5)}
+.rk.B{background:#c2387f}.rk.C{background:#6a4fc9}.rk.D{background:#2f7fc4}
+.rk.E{background:#3d9550}.rk.F{background:#8c7150}.rk.G{background:#aaa295}
+.chip.rkc{font-weight:800;font-family:Georgia,serif}
+.chip.rkc.on{outline:2px solid var(--ink);outline-offset:1px}
 .fm{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:5px;padding:2px 6px;flex:none;white-space:nowrap}
 /* detail */
 .ov{position:fixed;inset:0;background:rgba(40,30,15,.45);z-index:20;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px 10px}
@@ -120,7 +125,7 @@ function chips(){
   const fc=document.getElementById("famChips");
   fc.innerHTML=`<span class="chip ${fFam?"":"on"}" data-f="">전체</span>`+Object.keys(FAM).map(f=>`<span class="chip ${fFam===f?"on":""}" data-f="${f}"><span class="dot" style="background:var(${FAM[f]})"></span>${f}</span>`).join("");
   const rc=document.getElementById("rankChips");
-  rc.innerHTML=`<span class="chip ${fRank?"":"on"}" data-r="">전 랭크</span>`+RANKS.map(r=>`<span class="chip ${fRank===r?"on":""}" data-r="${r}">${r}</span>`).join("")+`<span class="chip ${fTodo?"on":""}" data-t="1">안 만든 것만</span>`;
+  rc.innerHTML=`<span class="chip ${fRank?"":"on"}" data-r="">전 랭크</span>`+RANKS.map(r=>`<span class="chip rkc rk ${r} ${fRank===r?"on":""}" data-r="${r}" style="color:${r==="S"?"#4a3300":"#fff"};border:none;display:inline-block;height:auto;min-width:34px;text-align:center">${r}</span>`).join("")+`<span class="chip ${fTodo?"on":""}" data-t="1">안 만든 것만</span>`;
 }
 document.getElementById("famChips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;fFam=c.dataset.f||null;chips();render()};
 document.getElementById("rankChips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;if(c.dataset.t){fTodo=!fTodo}else fRank=c.dataset.r||null;chips();render()};
