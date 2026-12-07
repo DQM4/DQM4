@@ -55,6 +55,7 @@ main{padding:12px 14px 60px}
 .tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .btn{border:1.5px solid var(--wood);background:#fff;color:var(--wood);border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer;font-weight:600}
 .btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:899px){.cols{display:flex;flex-direction:column}.colR,.colL{display:contents}.colL>*{order:1}.skbox{order:0}.colR>:not(.skbox){order:2}}
 @media(min-width:900px){.panel{width:min(1120px,100%)}.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}.colR{border-left:2px dashed #d9c9a3;padding-left:18px}.colR .sec:first-child{margin-top:14px}}
 .sec{font-size:13px;font-weight:800;color:var(--wood);margin:14px 0 6px;letter-spacing:.3px}
 /* tree */
@@ -239,7 +240,7 @@ function open(name,auto){
      <div class="sub" data-of="${esc(m.n)}" data-idx="${firstIdx(m)}">${recipeHTML(m,firstIdx(m),new Set(),1,!!auto)}</div></li></ul></div>
    ${SCOUT[name]?`<div class="sec">스카우트 장소</div><div class="scout">📍 ${esc(SCOUT[name])}</div>`:""}
    </div><div class="colR">
-   ${(MSK[name]||[]).length?`<div class="sec">⭐ 가진 스킬</div><div class="sk-chips">${MSK[name].map(x=>`<button class="row" style="width:auto" data-skill="${esc(x)}"><span class="kt ${SBY[x].t}">${KLAB[SBY[x].t]}</span><span class="nm">${esc(x)}</span></button>`).join("")}</div>`:""}
+   ${(MSK[name]||[]).length?`<div class="skbox"><div class="sec">⭐ 가진 스킬</div><div class="sk-chips">${MSK[name].map(x=>`<button class="row" style="width:auto" data-skill="${esc(x)}"><span class="kt ${SBY[x].t}">${KLAB[SBY[x].t]}</span><span class="nm">${esc(x)}</span></button>`).join("")}</div></div>`:""}
    <div class="sec">이 몬스터로 만들 수 있는 것 (${uses.length})</div>
    <div class="uses">${uses.length?uses.map(u=>`<button class="row" data-open="${esc(u.n)}">${rk(u.r)}<span class="nm">${esc(u.n)}</span>${fm(u.f)}</button>`).join(""):'<span class="empty">특수 배합 재료로는 안 쓰여요 (계통 배합 재료로는 가능)</span>'}</div>
   </div></div>`;
