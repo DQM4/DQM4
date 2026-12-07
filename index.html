@@ -105,6 +105,27 @@ main{padding:12px 14px 60px}
 .scout{background:#eef6ef;border:1.5px solid #bcdcc2;border-radius:10px;padding:7px 10px;font-size:13px;margin-top:4px}
 .sk-chips{display:flex;flex-wrap:wrap;gap:5px}
 .treewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}.treewrap>.tree{width:max-content;min-width:100%}
+#vw{position:fixed;inset:0;z-index:40;background:#fbf5e6;display:none;flex-direction:column}
+#vw.show{display:flex}
+.vw-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:linear-gradient(#2f5d3a,#244a2e);color:#fff;flex-wrap:wrap}
+.vw-bar b{font-size:16px;margin-right:4px}
+.vw-bar button{border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-weight:700;cursor:pointer;min-width:36px}
+.vw-bar .vw-x{background:#fff;color:#244a2e}
+.vw-alts{display:flex;gap:4px;flex-wrap:wrap}.vw-alts button{font-size:12px;padding:3px 8px;min-width:0}.vw-alts button.on{background:#fff;color:#244a2e}
+.vw-sp{flex:1}
+.vw-stage{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;background-image:radial-gradient(#efe2c2 1.2px,transparent 1.2px);background-size:16px 16px}
+.vw-world{position:absolute;left:0;top:0;transform-origin:0 0}
+.vw-svg path{fill:none;stroke:#8b6a3e;stroke-width:3;stroke-linejoin:round}
+.vc{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;white-space:nowrap;background:#fff;border:2px solid #e6dcc4;border-radius:10px;padding:5px 8px;font-size:14px;box-shadow:0 2px 0 #e6dcc4;user-select:none}
+.vc.mon{cursor:pointer}.vc.mon:hover{border-color:#8b6a3e}
+.vc .vn{font-weight:800;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.vc.leaf{background:#fffdf7}
+.vc .vm{font-style:normal;font-weight:900;color:#fff;background:#8b6a3e;border-radius:6px;padding:0 6px}
+.vc em{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:10.5px;color:#8a7a60;font-style:normal;margin-top:2px}
+.vc .va{border:none;background:#2f5d3a;color:#fff;border-radius:6px;font-weight:900;padding:1px 6px;cursor:pointer}
+.vc.fam,.vc.any{border-style:dashed;background:#fffaf0;color:#8a7a60;font-size:12.5px}
+.vc.root{background:linear-gradient(#2f5d3a,#244a2e);border-color:#1d3b25;color:#fff;font-size:18px;padding:14px 18px;border-radius:14px;box-shadow:0 3px 0 #1d3b25}
+.vw-hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(59,47,30,.8);color:#fff;font-size:12px;padding:5px 10px;border-radius:12px;pointer-events:none;max-width:92%;text-align:center}
 </style>
 </head>
 <body>
@@ -208,7 +229,7 @@ function open(name,auto){
   const uses=[...(USES[name]||[])].map(n=>BY[n]).sort((a,b)=>RANKS.indexOf(a.r)-RANKS.indexOf(b.r));
   panel.innerHTML=`<div class="ph">${rk(m.r)}<h2>${esc(m.n)}</h2>${fm(m.f)}<button class="x" title="닫기">×</button></div>
   <div class="pb">
-   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn" id="all">🌳 맨 아래까지 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a></div>
+   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn" id="vwOpen" style="background:#2f5d3a;color:#fff;border-color:#2f5d3a">🗺️ 게임식 배합도</button><button class="btn" id="all">🌳 맨 아래까지 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a></div>
    <div class="sec">배합 방법</div>
    <div class="treewrap"><ul class="tree"><li><div class="node root"><b>${esc(m.n)}</b>${fm(m.f)}${rk(m.r)}</div>
      <div class="sub" data-of="${esc(m.n)}" data-idx="${firstIdx(m)}">${recipeHTML(m,firstIdx(m),new Set(),1,!!auto)}</div></li></ul></div>
@@ -225,6 +246,7 @@ panel.onclick=e=>{
   if(t.closest(".x"))return close();
   if(t.id==="mk"){made.has(cur)?made.delete(cur):made.add(cur);saveMade();render();return open(cur)}
   if(t.id==="all")return open(cur,true);
+  if(t.id==="vwOpen")return openViewer(cur);
   const sk=t.closest("[data-skill]");if(sk)return openSkill(sk.dataset.skill);
   const o=t.closest("[data-open]");if(o)return open(o.dataset.open);
   const ex=t.closest("[data-exp]");
@@ -279,6 +301,111 @@ function openSkill(name,hl){
 }
 kchips();chips();render();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+
+/* ===== 게임식 배합도 뷰어 ===== */
+const VW={UW:200,RH:74,BUDGET:2500};
+let vState=null;
+(function(){
+  const d=document.createElement("div");d.id="vw";
+  d.innerHTML=`<div class="vw-bar"><b id="vwTitle"></b><span id="vwAlts" class="vw-alts"></span><span class="vw-alts"><button data-lim="2">2대</button><button data-lim="3">3대</button><button data-lim="5">5대</button><button data-lim="99">전부</button></span><span class="vw-sp"></span>
+  <button data-z="-">－</button><button data-z="+">＋</button><button data-z="fit">맞춤</button><button data-z="x" class="vw-x">✕</button></div>
+  <div class="vw-stage" id="vwStage"><div class="vw-world" id="vwWorld"></div></div>
+  <div class="vw-hint">끌어서 이동 · 두 손가락/휠로 확대 · 카드 누르면 접기/펼치기 · ⇄ 다른 배합법</div>`;
+  document.body.appendChild(d);
+})();
+function vwBuild(name,path,key,st,dep){
+  const m=BY[name];
+  if(!m)return{t:FAM[name]?"fam":"unk",name};
+  const fus=m.rs.some(r=>r.t!=="O");
+  if(path.has(name))return{t:"m",name,key,leaf:true,cyc:true};
+  if(!fus)return{t:"m",name,key,leaf:true};
+  const forced=st.open.has(key),coll=st.closed.has(key);
+  if(coll||(!forced&&(st.n>=VW.BUDGET||dep>=st.lim)))return{t:"m",name,key,leaf:true,more:true};
+  st.n++;
+  const idx=st.alt.has(key)?st.alt.get(key):firstIdx(m);const r=m.rs[idx];
+  const p2=new Set(path);p2.add(name);const node={t:"m",name,key,idx,kids:[]};
+  if(r.t==="S")node.kids=r.p.map((p,i)=>vwBuild(p,p2,key+"/"+i,st,dep+1));
+  else if(r.t==="N"){node.kids=r.f.map(f=>({t:"fam",name:f}));node.note=`부모 중 하나 ${m.r}랭크`}
+  else if(r.t==="Q")node.kids=[0,1].map(g=>({t:"any",kids:[0,1].map(j=>vwBuild(r.p[g*2+j],p2,key+"/"+(g*2+j),st,dep+1))}));
+  else{node.leaf=true;node.kids=[];node.other=r.x}
+  return node;
+}
+function vwPlace(n,x0){
+  if(!n.kids||!n.kids.length){n.x=x0+0.5;return 1}
+  let w=0;n.kids.forEach(k=>{w+=vwPlace(k,x0+w)});n.x=(n.kids[0].x+n.kids[n.kids.length-1].x)/2;return w;
+}
+function vwCard(n,X,Y){
+  const st=`left:${X}px;top:${Y}px`;
+  if(n.t==="fam")return`<div class="vc fam" style="${st}">${fm(n.name)}<span>아무 ${esc(n.name)}</span></div>`;
+  if(n.t==="any")return`<div class="vc any" style="${st}">아무 몬스터</div>`;
+  if(n.t==="unk")return`<div class="vc any" style="${st}">?</div>`;
+  const m=BY[n.name];const alts=m.rs.filter(r=>r.t!=="O").length>1&&!n.leaf;
+  return`<div class="vc mon ${n.leaf?"leaf":""}" data-k="${esc(n.key)}" style="${st}">${rk(m.r)}<span class="vn">${esc(n.name)}</span>${fm(m.f)}${alts?`<button class="va" data-alt="${esc(n.key)}">⇄</button>`:""}${n.more?'<i class="vm">＋</i>':""}${n.cyc?'<i class="vm">↺</i>':""}${n.note?`<em>${n.note}</em>`:""}</div>`;
+}
+function vwRender(){
+  const st=vState;st.n=0;const m=BY[st.root];
+  const root=vwBuild(st.root,new Set(),"r",st,0);document.querySelectorAll("[data-lim]").forEach(b=>b.classList.toggle("on",+b.dataset.lim===st.lim));
+  const W=VW.UW,R=VW.RH;let cards=[],lines=[];
+  const ridx=root.idx;document.getElementById("vwAlts").innerHTML=m.rs.map((r,i)=>r.t==="O"?"":`<button class="${i===ridx?"on":""}" data-ralt="${i}">${recLabel(r,m.rs.filter(x=>x.t==="S").length>1?" "+(m.rs.slice(0,i+1).filter(x=>x.t==="S").length):"")}</button>`).join("");
+  const A=root.kids&&root.kids[0],B=root.kids&&root.kids[1];
+  function walk(n,dir,depth,ox){
+    const X=(n.x+ox)*W,Y=dir*depth*R;cards.push(vwCard(n,X,Y));
+    if(n.kids&&n.kids.length){
+      const yk=dir*(depth+1)*R,ym=(Y+yk)/2,e=dir*19;
+      lines.push(`M${X},${Y+e}V${ym}`);
+      const xs=n.kids.map(k=>(k.x+ox)*W);lines.push(`M${Math.min(...xs)},${ym}H${Math.max(...xs)}`);
+      xs.forEach(x=>lines.push(`M${x},${ym}V${yk-e}`));
+      n.kids.forEach(k=>walk(k,dir,depth+1,ox));
+    }
+  }
+  if(A&&B){
+    vwPlace(A,0);vwPlace(B,0);const ob=A.x-B.x;
+    walk(A,-1,1,0);walk(B,1,1,ob);
+    const cx=A.x*W;lines.push(`M${cx},${-R+19}V${R-19}`);lines.push(`M${cx-160},0H${cx}`);
+    cards.push(`<div class="vc root" style="left:${cx-270}px;top:0">${rk(m.r)}<span class="vn">${esc(m.n)}</span>${fm(m.f)}</div>`);
+  }else{
+    cards.push(`<div class="vc root" style="left:0;top:0">${rk(m.r)}<span class="vn">${esc(m.n)}</span>${fm(m.f)}</div>`);
+    cards.push(`<div class="vc any" style="left:0;top:70px;max-width:260px;white-space:normal">📦 ${esc((m.rs.find(r=>r.t==="O")||{x:"배합 없음"}).x)}</div>`);
+  }
+  const world=document.getElementById("vwWorld");
+  world.innerHTML=`<svg class="vw-svg" style="overflow:visible;position:absolute;left:0;top:0;width:1px;height:1px"><path d="${lines.join("")}"/></svg>`+cards.join("");
+  vwApply();
+}
+function vwBounds(){const w=document.getElementById("vwWorld");let a=1e9,b=1e9,c=-1e9,d=-1e9;w.querySelectorAll(".vc").forEach(e=>{const x=parseFloat(e.style.left),y=parseFloat(e.style.top),hw=e.offsetWidth/2,hh=e.offsetHeight/2;a=Math.min(a,x-hw);b=Math.min(b,y-hh);c=Math.max(c,x+hw);d=Math.max(d,y+hh)});return[a,b,c,d]}
+function vwFit(){const sg=document.getElementById("vwStage");const[a,b,c,d]=vwBounds();const s=Math.min(sg.clientWidth/(c-a+40),sg.clientHeight/(d-b+40),1.2);
+  const v=vState.v;if(s<0.35){v.s=0.75;const rc=document.querySelector("#vwWorld .root");const rx=parseFloat(rc.style.left);v.x=sg.clientWidth*0.15-(rx-140)*v.s;v.y=sg.clientHeight/2}else{v.s=s;v.x=sg.clientWidth/2-(a+c)/2*s;v.y=sg.clientHeight/2-(b+d)/2*s}vwApply()}
+function vwApply(){const v=vState.v;document.getElementById("vwWorld").style.transform=`translate(${v.x}px,${v.y}px) scale(${v.s})`}
+function vwZoom(f,cx,cy){const v=vState.v;const ns=Math.min(3,Math.max(0.08,v.s*f));v.x=cx-(cx-v.x)*ns/v.s;v.y=cy-(cy-v.y)*ns/v.s;v.s=ns;vwApply()}
+function openViewer(name){
+  vState={lim:3,root:name,alt:new Map(),open:new Set(),closed:new Set(),v:{x:0,y:0,s:1}};
+  close();document.getElementById("vwTitle").textContent=name+" 배합도";
+  document.getElementById("vw").classList.add("show");document.body.style.overflow="hidden";
+  vwRender();requestAnimationFrame(vwFit);
+}
+(function(){
+  const vw=document.getElementById("vw"),sg=document.getElementById("vwStage");
+  vw.querySelector(".vw-bar").onclick=e=>{const b=e.target.closest("button");if(!b)return;const r=sg.getBoundingClientRect();
+    if(b.dataset.z==="x"){vw.classList.remove("show");document.body.style.overflow="";return}
+    if(b.dataset.z==="fit")return vwFit();if(b.dataset.z)return vwZoom(b.dataset.z==="+"?1.3:1/1.3,r.width/2,r.height/2);
+    if(b.dataset.lim){vState.lim=+b.dataset.lim;vState.open.clear();vState.closed.clear();vwRender();requestAnimationFrame(vwFit);return}
+    if(b.dataset.ralt!=null){vState.alt.set("r",+b.dataset.ralt);vwRender();requestAnimationFrame(vwFit)}};
+  const P=new Map();let moved=0,pinch=null;
+  sg.addEventListener("pointerdown",e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(P.size===2){const[a,b]=[...P.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+  sg.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;
+    if(P.size===1){vState.v.x+=dx;vState.v.y+=dy;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6)sg.setPointerCapture(e.pointerId);vwApply()}
+    p.x=e.clientX;p.y=e.clientY;
+    if(P.size===2){const[a,b]=[...P.values()];const dd=Math.hypot(a.x-b.x,a.y-b.y);const r=sg.getBoundingClientRect();if(pinch)vwZoom(dd/pinch,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch=dd;moved=99}});
+  const up=e=>{P.delete(e.pointerId);if(P.size<2)pinch=null};
+  sg.addEventListener("pointerup",up);sg.addEventListener("pointercancel",up);
+  sg.addEventListener("wheel",e=>{e.preventDefault();const r=sg.getBoundingClientRect();vwZoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  sg.addEventListener("click",e=>{if(moved>6)return;
+    const a=e.target.closest("[data-alt]");if(a){const k=a.dataset.alt;const node=document.querySelector(`.vc[data-k="${CSS.escape(k)}"]`);
+      const nm=node.querySelector(".vn").textContent;const m=BY[nm];const cur=vState.alt.has(k)?vState.alt.get(k):firstIdx(m);
+      const ok=m.rs.map((r,i)=>i).filter(i=>m.rs[i].t!=="O");vState.alt.set(k,ok[(ok.indexOf(cur)+1)%ok.length]);vwRender();return}
+    const c=e.target.closest(".vc.mon");if(!c)return;const k=c.dataset.k;
+    if(c.classList.contains("leaf")){if(c.querySelector(".vm")?.textContent==="＋"){vState.closed.delete(k);vState.open.add(k);vwRender()}return}
+    vState.open.delete(k);vState.closed.add(k);vwRender()});
+})();
 </script>
 </body>
 </html>
