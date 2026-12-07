@@ -194,9 +194,10 @@ document.getElementById("list").onclick=e=>{const r=e.target.closest(".row");if(
 // ---- detail / tree
 const ov=document.getElementById("ov"),panel=document.getElementById("panel");
 let cur=null;
-ov.onclick=e=>{if(e.target===ov)close()};
+ov.onclick=e=>{if(e.target!==ov)return;if(back.length){const b=back.pop();b.k==="s"?openSkill(b.n):open(b.n)}else close()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-function close(){ov.classList.remove("show","top");cur=null}
+let back=[],curS=null;function close(){ov.classList.remove("show","top");cur=null;curS=null;back.length=0}
+function pushBack(){if(!ov.classList.contains("show"))return;back.push(curS?{k:"s",n:curS}:{k:"m",n:cur})}
 function recLabel(r,i){return r.t==="N"?"계통 배합":r.t==="Q"?"4체 배합":r.t==="O"?"기타 입수":`특수 배합${i}`}
 function nodeHTML(name,ctx){ // ctx: {path:Set, depth}
   if(name==="?")return `<div class="node unk">? <span class="note">위키 미표기</span></div>`;
@@ -228,7 +229,7 @@ function firstIdx(m){const i=m.rs.findIndex(r=>r.t==="S"||r.t==="Q");return i>=0
 function subHTML(m,path,depth,auto){return `<div class="sub" data-of="${esc(m.n)}" data-idx="${firstIdx(m)}">${recipeHTML(m,firstIdx(m),path,depth,auto)}</div>`}
 function pathOf(el){const s=new Set();let li=el.closest("li");while(li){if(li.dataset.name)s.add(li.dataset.name);li=li.parentElement.closest("li")}s.add(cur);return s}
 function open(name,auto){
-  AUTO_N=0;
+  AUTO_N=0;curS=null;
   const m=BY[name];cur=name;
   const uses=[...(USES[name]||[])].map(n=>BY[n]).sort((a,b)=>RANKS.indexOf(a.r)-RANKS.indexOf(b.r));
   panel.innerHTML=`<div class="ph">${rk(m.r)}<h2>${esc(m.n)}</h2>${fm(m.f)}<button class="x" title="닫기">×</button></div>
@@ -253,8 +254,8 @@ panel.onclick=e=>{
   if(t.id==="mk"){made.has(cur)?made.delete(cur):made.add(cur);saveMade();render();return open(cur)}
   if(t.id==="all")return openViewer(cur);
   if(t.id==="vwOpen")return openViewer(cur);
-  const sk=t.closest("[data-skill]");if(sk)return openSkill(sk.dataset.skill);
-  const o=t.closest("[data-open]");if(o)return open(o.dataset.open);
+  const sk=t.closest("[data-skill]");if(sk){pushBack();return openSkill(sk.dataset.skill)}
+  const o=t.closest("[data-open]");if(o){pushBack();return open(o.dataset.open)}
   const ex=t.closest("[data-exp]");
   if(ex){const li=ex.closest("li");const ex2=li.querySelector(":scope>.sub");
     if(ex2){ex2.remove();ex.textContent="+";return}
@@ -293,6 +294,7 @@ function renderSkills(){
   document.getElementById("list").innerHTML=arr.map(([k,h])=>`<button class="row srow" data-skill="${esc(k.n)}"><span class="kt ${k.t}">${KLAB[k.t]}</span><span class="nm">${esc(k.n)}${h?`<span class="hit">→ ${esc(h)}</span>`:""}</span><span class="cnt">${k.c?k.c+"마리":"배합"}</span></button>`).join("")||`<div class="empty">찾는 스킬이 없어요</div>`;
 }
 function openSkill(name,hl){
+  curS=name;
   const k=SBY[name];const mon=BY[name];const url="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/talents/"+k.s;
   const how=k.t==="진화"?"원래 스킬 포인트를 꽉 채우고 배합하면 진화해서 생겨요.":k.t==="조합"?"필요한 스킬 2개를 꽉 채우고 배합하면 생겨요.":k.t==="SP"?"조건 스킬들을 꽉 채우고 배합하면 생기는 강화 스킬이에요.":"";
   panel.innerHTML=`<div class="ph"><span class="kt ${k.t}">${KLAB[k.t]}</span><h2>${esc(k.n)}</h2><button class="x" title="닫기">×</button></div>
