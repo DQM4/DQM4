@@ -231,12 +231,12 @@ function open(name,auto){
   const uses=[...(USES[name]||[])].map(n=>BY[n]).sort((a,b)=>RANKS.indexOf(a.r)-RANKS.indexOf(b.r));
   panel.innerHTML=`<div class="ph">${rk(m.r)}<h2>${esc(m.n)}</h2>${fm(m.f)}<button class="x" title="닫기">×</button></div>
   <div class="pb">
-   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn" id="vwOpen" style="background:#2f5d3a;color:#fff;border-color:#2f5d3a">🗺️ 게임식 배합도</button><button class="btn" id="all">🗺️ 맨 아래까지 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a></div>
+   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn" id="vwOpen" style="background:#2f5d3a;color:#fff;border-color:#2f5d3a">🗺️ 게임식 배합도</button><button class="btn" id="all">🗺️ 맨 아래까지 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">⭐ S·L 특성 보기</a></div>
    <div class="sec">배합 방법</div>
    <div class="treewrap"><ul class="tree"><li><div class="node root"><b>${esc(m.n)}</b>${fm(m.f)}${rk(m.r)}</div>
      <div class="sub" data-of="${esc(m.n)}" data-idx="${firstIdx(m)}">${recipeHTML(m,firstIdx(m),new Set(),1,!!auto)}</div></li></ul></div>
    ${SCOUT[name]?`<div class="sec">스카우트 장소</div><div class="scout">📍 ${esc(SCOUT[name])}</div>`:""}
-   ${(MSK[name]||[]).length?`<div class="sec">가진 스킬</div><div class="sk-chips">${MSK[name].map(x=>`<button class="row" style="width:auto" data-skill="${esc(x)}"><span class="kt ${SBY[x].t}">${KLAB[SBY[x].t]}</span><span class="nm">${esc(x)}</span></button>`).join("")}</div>`:""}
+   ${(MSK[name]||[]).length?`<div class="sec">⭐ 가진 스킬</div><div class="sk-chips">${MSK[name].map(x=>`<button class="row" style="width:auto" data-skill="${esc(x)}"><span class="kt ${SBY[x].t}">${KLAB[SBY[x].t]}</span><span class="nm">${esc(x)}</span></button>`).join("")}</div>`:""}
    <div class="sec">이 몬스터로 만들 수 있는 것 (${uses.length})</div>
    <div class="uses">${uses.length?uses.map(u=>`<button class="row" data-open="${esc(u.n)}">${rk(u.r)}<span class="nm">${esc(u.n)}</span>${fm(u.f)}</button>`).join(""):'<span class="empty">특수 배합 재료로는 안 쓰여요 (계통 배합 재료로는 가능)</span>'}</div>
   </div>`;
