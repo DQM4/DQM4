@@ -183,8 +183,8 @@ main{padding:12px 14px 60px}
 <main><div class="wrap">
   <details class="how" id="bk" open style="margin:0 2px 8px;display:none"><summary>💾 내 기록 백업 · 복원 (폰↔PC 옮기기) ✕</summary>
    <div style="margin:6px 0">체크한 몬스터·즐겨찾기·재료찾기 목록을 <b>코드</b>로 복사해뒀다가 다른 기기에 붙여넣으면 그대로 옮겨져요.</div>
-   <textarea id="bkTx" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;box-sizing:border-box;font-size:12px;border:1.5px solid var(--line);border-radius:8px;padding:6px;background:var(--w);color:inherit" placeholder="⚡ 버튼이 안 되면 여기에 코드를 붙여넣으세요 (자동으로 불러와요)"></textarea>
-   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="bkPaste" style="background:#2f5d3a;color:#fff">⚡ 붙여넣고 바로 불러오기(덮어쓰기)</button><button class="btn" id="bkOut">📋 내 코드 복사</button><button class="btn" id="bkLink">🔗 링크 복사</button><button class="btn" id="bkUndo" style="display:none">↩ 방금 불러온 것 취소</button></div>
+   <textarea id="bkTx" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;box-sizing:border-box;font-size:12px;border:1.5px solid var(--line);border-radius:8px;padding:6px;background:var(--w);color:inherit" placeholder="다른 기기에서 복사한 코드를 여기에 붙여넣고 📥 불러오기를 누르세요"></textarea>
+   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="bkImp" style="background:#2f5d3a;color:#fff">📥 불러오기(덮어쓰기)</button><button class="btn" id="bkOut">📋 내 코드 복사</button><button class="btn" id="bkUndo" style="display:none">↩ 방금 불러온 것 취소</button></div>
    <div id="bkMsg" style="margin-top:6px;font-weight:700"></div></details>
   <details class="prog" id="prog"></details>
   <div class="countbar"><span class="count" id="count"></span><select id="sortSel"><option value="rank">등급순</option><option value="no">도감번호순</option><option value="name">이름순</option><option value="atk">⚔️ 공격력 높은순</option><option value="def">🛡️ 수비력 높은순</option><option value="agi">💨 민첩함 높은순</option><option value="wis">🧠 총명함 높은순</option><option value="hp">❤️ HP 높은순</option><option value="mp">💧 MP 높은순</option></select></div>
@@ -638,31 +638,23 @@ document.querySelector("#bk summary").onclick=e=>{e.preventDefault();document.ge
  const toB=set=>{const a=new Uint8Array(BL);set.forEach(n=>{const k=NUM[n];if(k)a[(k-1)>>3]|=1<<((k-1)&7)});return a};
  const fromB=(a,o)=>{const r=[];for(let k=1;k<=NN;k++)if(a[o+((k-1)>>3)]&(1<<((k-1)&7)))r.push(BYN[k]);return r};
  const B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
- const ck=u=>{let h=7;u.forEach(x=>h=(h*131+x+1)%16777213);let r="";for(let i=0;i<4;i++){r=B64[h&63]+r;h>>=6}return r};
- const enc=o=>{const u=new Uint8Array(BL*3);u.set(toB(o.made),0);u.set(toB(o.fav),BL);u.set(toB(o.have),BL*2);let st="";u.forEach(x=>st+=String.fromCharCode(x));return "DQM4C:"+btoa(st).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")+ck(u)};
- const dec=t=>{t=t.replace(/[\s\u200b\u00a0]+/g,"");let mc=t.match(/dqm4c[:：]?([A-Za-z0-9_-]+)/i);
-  if(mc){const all=mc[1],pl=all.slice(0,-4),sum=all.slice(-4);let b=pl.replace(/-/g,"+").replace(/_/g,"/");if(b.length%4===1)b=b.slice(0,-1);while(b.length%4)b+="=";let st;try{st=atob(b)}catch(e){throw 0}
-   const a=new Uint8Array(BL*3);for(let i=0;i<Math.min(st.length,BL*3);i++)a[i]=st.charCodeAt(i);
-   if(st.length<BL*3-3||ck(a)!==sum){const err=new Error("ck");err.ck=1;throw err}
-   return{made:fromB(a,0),fav:fromB(a,BL),have:fromB(a,BL*2)}}
-  let mt=t.match(/dqm4b[:：]?([A-Za-z0-9+\/=_-]+)/i);if(!mt&&/^[A-Za-z0-9_-]{200,}$/.test(t))mt=[0,t];
-  if(mt){let b=mt[1].replace(/-/g,"+").replace(/_/g,"/");b=b.replace(/=+$/,"");if(b.length%4===1)b=b.slice(0,-1);while(b.length%4)b+="=";const st=atob(b);if(!st.length)throw 0;const a=new Uint8Array(BL*3);for(let i=0;i<Math.min(st.length,BL*3);i++)a[i]=st.charCodeAt(i);return{made:fromB(a,0),fav:fromB(a,BL),have:fromB(a,BL*2)}}
-  mt=t.match(/dqm4[:：]([A-Za-z0-9+\/=_-]+)/i);if(!mt)throw 0;let b=mt[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||typeof o!=="object")throw 0;return o};
+ const ck=u=>{let h=7;u.forEach(x=>h=(h*131+x+1)%16777213);return[h&8191,(h>>13)&8191]};
+ const HG=v=>String.fromCharCode(0xAC00+v),NB=BL*3*8,NC=Math.ceil(NB/13);
+ const enc=o=>{const u=new Uint8Array(BL*3);u.set(toB(o.made),0);u.set(toB(o.fav),BL);u.set(toB(o.have),BL*2);let r="";
+  for(let j=0;j<NC;j++){let v=0;for(let k=0;k<13;k++){const i=j*13+k;if(i<NB&&(u[i>>3]>>(i&7))&1)v|=1<<k}r+=HG(v)}
+  return"DQM4H:"+r+ck(u).map(HG).join("")};
+ const dec=t=>{const pm=t.match(/dqm4h[:：]?\s*([가-쯿\s]+)/i),hs=((pm?pm[1]:t).match(/[가-쯿]/g)||[]);if(hs.length<20)throw 0;if(pm)hs.length=Math.min(hs.length,NC+2);if(hs.length<NC+2){const er=new Error("ck");er.ck=1;throw er}
+  const a=new Uint8Array(BL*3);for(let j=0;j<NC;j++){const v=hs[j].charCodeAt(0)-0xAC00;for(let k=0;k<13;k++){const i=j*13+k;if(i<NB&&(v>>k)&1)a[i>>3]|=1<<(i&7)}}
+  const c=ck(a);if(hs.length!==NC+2||c[0]!==hs[NC].charCodeAt(0)-0xAC00||c[1]!==hs[NC+1].charCodeAt(0)-0xAC00){const err=new Error("ck");err.ck=1;throw err}
+  return{made:fromB(a,0),fav:fromB(a,BL),have:fromB(a,BL*2)}};
  const ok=a=>Array.isArray(a)?a.filter(n=>typeof n==="string"&&BY[n]):[];
  document.getElementById("bkOut").onclick=()=>{const c=enc({made:[...made],fav:[...favs],have:[...have]});tx.value=c;
   (navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>say(`복사했어요! (보유 ${made.size} · 즐겨찾기 ${favs.size})`,1),()=>{tx.select();say("자동 복사가 안 돼서 코드를 띄웠어요. 직접 길게 눌러 복사해주세요",1)})};
- let snap=null;function imp(){let o;try{o=dec(tx.value)}catch(e){const v=tx.value.replace(/\s+/g,"");if(e&&e.ck)return say("코드가 중간에 바뀌었어요 😢 (대소문자가 바뀌었거나 일부가 빠졌어요) 노트북에서 🔗 링크 복사로 다시 보내보세요",0);return say(`코드를 읽을 수 없어요 😢 (받은 글자 ${v.length}자 · 앞 ${JSON.stringify(v.slice(0,8))} · 뒤 ${JSON.stringify(v.slice(-4))} / 정상이면 약 298자, 앞이 DQM4B:)`,0)}
+ let snap=null;function imp(){let o;try{o=dec(tx.value)}catch(e){const v=tx.value.replace(/\s+/g,"");if(e&&e.ck)return say("코드가 중간에 바뀌었거나 일부가 빠졌어요 😢 처음부터 끝까지 전부 복사했는지 확인하고 다시 붙여넣어 주세요",0);return say("백업 코드가 아닌 것 같아요 😢 📋 내 코드 복사로 만든 코드를 붙여넣어 주세요",0)}
   const a=ok(o.made),b=ok(o.fav),c=ok(o.have);
   snap={m:[...made],f:[...favs],h:[...have]};made=new Set(a);favs=new Set(b);have=new Set(c);document.getElementById("bkUndo").style.display="";
   saveMade();sv("dqm4fav",[...favs]);sv("dqm4have",[...have]);render();say(`덮어썼어요! 보유 ${made.size} · 즐겨찾기 ${favs.size} (잘못 불러왔다면 아래 취소 버튼)`,1)}
- document.getElementById("bkLink").onclick=()=>{const u="https://dqm4.github.io/DQM4/#r="+enc({made:[...made],fav:[...favs],have:[...have]}).slice(6);tx.value=u;
-  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>say("링크를 복사했어요! 폰에서 이 링크를 열면 자동으로 불러와요 (보유 "+made.size+")",1),()=>{tx.select();say("링크를 칸에 띄웠어요. 길게 눌러 복사해주세요",1)})};
- try{const m=location.hash.match(/^#r=([A-Za-z0-9_-]+)/);if(m){tx.value="DQM4C:"+m[1];document.getElementById("bk").style.display="";document.getElementById("bk").open=true;imp();history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
- document.getElementById("bkPaste").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){if(/dqm4|^[A-Za-z0-9_-]{200,}$/i.test(tx.value.replace(/\s/g,"")))return imp();return say("클립보드를 읽을 수 없어요 😢 아래 칸에 코드를 직접 붙여넣으면 자동으로 불러와요",0)}
-  if(!t||!/dqm4|^[A-Za-z0-9_-]{200,}$/i.test(t.replace(/\s/g,"")))return say("클립보드에 백업 코드가 없어요. 노트북에서 코드나 링크를 먼저 복사해서 보내고, 폰에서 그 글을 길게 눌러 복사해주세요",0);
-  const m=t.match(/#r=([A-Za-z0-9_-]+)/);tx.value=m?"DQM4C:"+m[1]:t;imp()};
- 
- {let last="";const go=()=>{const v=tx.value.replace(/\s/g,"");if(v!==last&&v.length>=250&&/dqm4|^[A-Za-z0-9_-]{200,}$/i.test(v)){last=v;imp()}};["paste","input","change"].forEach(ev=>tx.addEventListener(ev,()=>setTimeout(go,80)))}
+ document.getElementById("bkImp").onclick=()=>{if(!tx.value.trim())return say("먼저 위 칸에 코드를 붙여넣어 주세요",0);imp()};
  document.getElementById("bkUndo").onclick=()=>{if(!snap)return;made=new Set(snap.m);favs=new Set(snap.f);have=new Set(snap.h);snap=null;saveMade();sv("dqm4fav",[...favs]);sv("dqm4have",[...have]);render();document.getElementById("bkUndo").style.display="none";say(`되돌렸어요 (보유 ${made.size})`,1)};
 })();
 
