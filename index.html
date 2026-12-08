@@ -444,7 +444,7 @@ function renderFind(){
   if(s){list=DATA.filter(m=>isCho?m._c.includes(s):m._k.includes(s)).slice(0,24);
     h+=`<div class="fsec" style="grid-column:1/-1">검색 결과 — 눌러서 추가/빼기</div>`+list.map(m=>`<button class="row" data-have="${esc(m.n)}">${rk(m.r)}<span class="nm">${esc(m.n)}</span>${have.has(m.n)?'<span class="hrt">✔</span>':""}${fm(m.f)}</button>`).join("")}
   if(have.size){const now=[],one=[];
-    DATA.forEach(m=>{let best=null;m.rs.forEach(r=>{if(r.t!=="S"&&r.t!=="Q")return;const miss=r.p.filter(p=>!have.has(p));
+    DATA.forEach(m=>{let best=null;m.rs.forEach(r=>{if(r.t!=="S"&&r.t!=="Q")return;const seen=new Set(),miss=r.p.filter(p=>{if(!have.has(p))return true;if(seen.has(p))return true;seen.add(p);return false});
       if(!miss.length)best={k:0};else if(miss.length===1&&r.p.some(p=>have.has(p))&&(!best||best.k>0))best={k:1,miss:miss[0]}});
       if(best)(best.k===0?now:one).push([m,best.miss])});
     const sr=(a,b)=>RANKS.indexOf(a[0].r)-RANKS.indexOf(b[0].r)||a[0].n.localeCompare(b[0].n,"ko");now.sort(sr);one.sort(sr);
