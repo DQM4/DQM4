@@ -15,17 +15,43 @@
   --f-slime:#2e7fd6;--f-dragon:#d2453b;--f-nature:#3d9a4a;--f-beast:#e08a1e;--f-demon:#8a4bc9;--f-zombie:#5c6b7a;--f-material:#9a6b3f;--f-unknown:#b8952a;
 }
 *{box-sizing:border-box}
+/* --- v2 features --- */
+:root{--w:#fff;--soft:#f3ead4;--hbg:rgba(251,245,230,.96)}
+html.dark{--bg:#17140e;--card:#221e15;--ink:#f1e8d3;--sub:#a99c80;--line:#40382a;--wood:#c9a76a;--accent:#3f7d4d;--w:#2a2519;--soft:#332d1f;--hbg:rgba(23,20,14,.96)}
+html.dark body{background-image:radial-gradient(#241f15 1px,transparent 1px)}
+html.dark .chip.on{color:#17140e}
+html.dark .btn.on,html.dark #vwOpen{color:#fff}
+html.dark .vw-top,html.dark .vw-bar{background:var(--card)}
+.htools{margin-left:auto;display:flex;gap:5px;align-items:center}
+.htools button{border:1.5px solid var(--line);background:var(--w);color:var(--ink);border-radius:9px;padding:3px 8px;font-size:14px;cursor:pointer;font-weight:700;position:relative}
+.htools .bd{position:absolute;top:-7px;right:-6px;background:#d2453b;color:#fff;border-radius:999px;font-size:10px;min-width:16px;height:16px;line-height:16px;text-align:center;padding:0 3px}
+.countbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}.countbar .count{margin:0}
+#sortSel{border:1.5px solid var(--line);background:var(--w);color:var(--ink);border-radius:8px;padding:3px 6px;font-size:13px}
+.row .hrt{color:#e0457b;font-size:13px;margin-left:2px}
+#recent{margin-top:6px;align-items:center}#recent .lb{font-size:12px;color:var(--sub)}
+.chip.fav.on{background:#e0457b;border-color:#e0457b;color:#fff}
+.cbox{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.cbox h3{margin:0 0 6px;font-size:14px;color:var(--wood)}
+.ci{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:5px 0;border-bottom:1px dashed var(--line)}.ci:last-child{border:none}
+.ci .nm{flex:1 1 7em;min-width:0;font-weight:700;cursor:pointer;white-space:normal}.ci .sub{font-size:12px;color:var(--sub);flex-basis:100%;padding-left:36px}.ci .sub:empty{display:none}
+.ci .qty{font-weight:800;color:var(--accent);background:var(--soft);border-radius:8px;padding:1px 8px}
+.ci .del{border:none;background:none;color:#d2453b;font-size:16px;cursor:pointer}
+.hv{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.hv .chip{background:var(--soft)}
+.fsec{font-size:13px;font-weight:800;color:var(--wood);margin:14px 2px 6px}
+details.how{margin-top:8px}details.how summary{cursor:pointer;font-weight:700}
+
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:15px;
   background-image:radial-gradient(#f1e6cb 1px,transparent 1px);background-size:14px 14px}
-header{position:sticky;top:0;z-index:5;background:rgba(251,245,230,.96);backdrop-filter:blur(6px);border-bottom:2px solid var(--line);padding:12px 14px 10px}
+header{position:sticky;top:0;z-index:5;background:var(--hbg);backdrop-filter:blur(6px);border-bottom:2px solid var(--line);padding:12px 14px 10px}
 .wrap{max-width:1100px;margin:0 auto}
 h1{margin:0 0 8px;font-size:19px;letter-spacing:-.3px;display:flex;align-items:baseline;gap:8px}
 h1 small{font-size:12px;color:var(--sub);font-weight:500}
 .search{display:flex;gap:6px}
-.search input{flex:1;padding:10px 12px;border:2px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+.search input{flex:1;padding:10px 12px;border:2px solid var(--line);border-radius:10px;font-size:16px;background:var(--w);color:var(--ink)}
 .search input:focus{outline:none;border-color:var(--wood)}
 .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
-.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--ink);user-select:none}
+.chip{border:1.5px solid var(--line);background:var(--w);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--ink);user-select:none}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:1px}
 main{padding:12px 14px 60px}
@@ -53,7 +79,7 @@ main{padding:12px 14px 60px}
 .ph .x{background:none;border:none;color:#fff;font-size:26px;cursor:pointer;line-height:1}
 .pb{padding:14px 16px 18px}
 .tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.btn{border:1.5px solid var(--wood);background:#fff;color:var(--wood);border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer;font-weight:600}
+.btn{border:1.5px solid var(--wood);background:var(--w);color:var(--wood);border-radius:8px;padding:5px 10px;font-size:13px;cursor:pointer;font-weight:600}
 .btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
 @media(max-width:899px){.cols{display:flex;flex-direction:column}.colR,.colL{display:contents}.colL>*{order:1}.skbox{order:0}.colR>:not(.skbox){order:2}}
 @media(min-width:900px){.panel{width:min(1120px,100%)}.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}.colR{border-left:2px dashed #d9c9a3;padding-left:18px}.colR .sec:first-child{margin-top:14px}}
@@ -65,19 +91,19 @@ main{padding:12px 14px 60px}
 .tree li{position:relative;padding:4px 0}
 .tree ul>li::before{content:"";position:absolute;left:-16px;top:20px;width:14px;border-top:3px solid var(--wood)}
 .tree ul>li:last-child::after{content:"";position:absolute;left:-19px;top:22px;bottom:-4px;border-left:5px solid var(--bg)}
-.node{display:inline-flex;align-items:center;gap:7px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:5px 9px;max-width:100%}
+.node{display:inline-flex;align-items:center;gap:7px;background:var(--w);border:2px solid var(--line);border-radius:10px;padding:5px 9px;max-width:100%}
 .node.root{background:#2f5d3a;border-color:#244a2e;color:#fff}
 .node .nm{font-weight:700;cursor:pointer}
 .node .nm:hover{text-decoration:underline}
-.node.fam{background:#fffaf0;border-style:dashed}
-.node.unk{background:#f4f0e6;color:var(--sub);border-style:dashed}
+.node.fam{background:var(--w)af0;border-style:dashed}
+.node.unk{background:var(--soft);color:var(--sub);border-style:dashed}
 .tg{border:none;background:var(--wood);color:#fff;width:22px;height:22px;border-radius:6px;cursor:pointer;font-weight:800;line-height:1;flex:none}
 .note{font-size:12px;color:var(--sub)}
 .alt{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 2px}
-.alt button{font-size:11px;border:1.5px solid var(--line);background:#fff;border-radius:6px;padding:2px 7px;cursor:pointer;color:var(--ink)}
+.alt button{font-size:11px;border:1.5px solid var(--line);background:var(--w);border-radius:6px;padding:2px 7px;cursor:pointer;color:var(--ink)}
 .alt button.on{border-color:var(--wood);background:var(--wood);color:#fff}
-.tag{font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;background:#efe6cf;color:var(--wood)}
-.other{background:#fff;border:1.5px dashed var(--line);border-radius:10px;padding:6px 10px;font-size:13px;margin:4px 0}
+.tag{font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;background:var(--soft);color:var(--wood)}
+.other{background:var(--w);border:1.5px dashed var(--line);border-radius:10px;padding:6px 10px;font-size:13px;margin:4px 0}
 .uses{display:flex;flex-wrap:wrap;gap:5px}
 .uses .row{width:auto;padding:5px 8px}
 .empty{color:var(--sub);font-size:13px}
@@ -86,7 +112,7 @@ main{padding:12px 14px 60px}
 @media (max-width:520px){h1{font-size:17px;flex-wrap:wrap;row-gap:2px}h1 small{width:100%}.tree ul{margin-left:8px;padding-left:12px}.tree ul>li::before{left:-12px;width:10px}.tree ul>li:last-child::after{left:-15px}}
 
 .tabs{display:flex;gap:6px;margin:0 0 8px}
-.tab{flex:1;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px;font:inherit;font-weight:800;color:var(--sub);cursor:pointer}
+.tab{flex:1;border:2px solid var(--line);background:var(--w);border-radius:10px;padding:8px;font:inherit;font-weight:800;color:var(--sub);cursor:pointer}
 .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .kt{display:inline-block;font-size:11px;font-weight:800;border-radius:5px;padding:2px 6px;flex:none;color:#fff;background:#8a7a60;white-space:nowrap}
 .kt.SP{background:linear-gradient(135deg,#ff4f9a,#8b5cf6)}.kt.조합{background:#c9971c}.kt.진화{background:#2f7fc4}.kt.가드{background:#5c6b7a}.kt.스탯{background:#3d9550}.kt.특기{background:#8c7150}
@@ -94,18 +120,18 @@ main{padding:12px 14px 60px}
 .hit{display:block;font-size:11.5px;color:var(--accent);font-weight:600}
 .srow .nm{white-space:normal}
 .ab{list-style:none;margin:0;padding:0;display:grid;gap:5px}
-.ab li{background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;display:flex;gap:8px;align-items:center}
+.ab li{background:var(--w);border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;display:flex;gap:8px;align-items:center}
 .ab li b{color:var(--wood);font-size:12px;min-width:18px}
-.ab li.hl{border-color:var(--accent);background:#eef6ef}
+.ab li.hl{border-color:var(--accent);background:var(--soft)}
 
 .hold{display:grid;gap:6px}
-.hold .hr{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.hold .hr{background:var(--w);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
 .hold .hr:hover{border-color:var(--wood)}
 .hr .t{display:flex;align-items:center;gap:7px;font-weight:700}
 .hr .d{font-size:12px;color:var(--sub);margin-top:3px;line-height:1.5}
 .hr .d b{color:var(--ink);font-weight:600}
-.mk{background:#fff7e0;border:1.5px solid #f0d78c;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.55}
-.scout{background:#eef6ef;border:1.5px solid #bcdcc2;border-radius:10px;padding:7px 10px;font-size:13px;margin-top:4px}
+.mk{background:var(--w)7e0;border:1.5px solid #f0d78c;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.55}
+.scout{background:var(--soft);border:1.5px solid #bcdcc2;border-radius:10px;padding:7px 10px;font-size:13px;margin-top:4px}
 .sk-chips{display:flex;flex-wrap:wrap;gap:5px}
 .treewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}.treewrap>.tree{width:max-content;min-width:100%}
 #vw{position:fixed;inset:0;z-index:40;background:#fbf5e6;display:none;flex-direction:column}
@@ -113,44 +139,47 @@ main{padding:12px 14px 60px}
 .vw-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:linear-gradient(#2f5d3a,#244a2e);color:#fff;flex-wrap:wrap}
 .vw-bar b{font-size:16px;margin-right:4px}
 .vw-bar button{border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-weight:700;cursor:pointer;min-width:36px}
-.vw-bar .vw-x{background:#fff;color:#244a2e}
-.vw-alts{display:flex;gap:4px;flex-wrap:wrap}.vw-alts button{font-size:12px;padding:3px 8px;min-width:0}.vw-alts button.on{background:#fff;color:#244a2e}
+.vw-bar .vw-x{background:var(--w);color:#244a2e}
+.vw-alts{display:flex;gap:4px;flex-wrap:wrap}.vw-alts button{font-size:12px;padding:3px 8px;min-width:0}.vw-alts button.on{background:var(--w);color:#244a2e}
 .vw-sp{flex:1}
 .vw-stage{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;background-image:radial-gradient(#efe2c2 1.2px,transparent 1.2px);background-size:16px 16px}
 .vw-world{position:absolute;left:0;top:0;transform-origin:0 0}
 .vw-svg path{fill:none;stroke:#8b6a3e;stroke-width:3;stroke-linejoin:round}
-.vc{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;white-space:nowrap;background:#fff;border:2px solid #e6dcc4;border-radius:10px;padding:5px 8px;font-size:14px;box-shadow:0 2px 0 #e6dcc4;user-select:none}
+.vc{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;white-space:nowrap;background:var(--w);border:2px solid #e6dcc4;border-radius:10px;padding:5px 8px;font-size:14px;box-shadow:0 2px 0 #e6dcc4;user-select:none}
 .vc.mon{cursor:pointer}.vc.mon:hover{border-color:#8b6a3e}
 .vc .vn{font-weight:800;max-width:150px;overflow:hidden;text-overflow:ellipsis}
-.vc.leaf{background:#fffdf7}
+.vc.leaf{background:var(--w)df7}
 .vc .vm{font-style:normal;font-weight:900;color:#fff;background:#8b6a3e;border-radius:6px;padding:0 6px}
 .vc em{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:10.5px;color:#8a7a60;font-style:normal;margin-top:2px}
-.vc.mon{flex-direction:column;align-items:flex-start;gap:4px;padding:6px 9px}.vc .r1,.vc .r2{display:flex;align-items:center;gap:5px}.vc .vs{background:#fff;border:1.5px solid #8a6a3f;border-radius:6px;padding:2px 6px;cursor:pointer;display:inline-flex;align-items:center}#vwPop{position:fixed;z-index:99999;left:50%;bottom:48px;transform:translateX(-50%);max-width:min(92vw,420px);background:#fff;border:2px solid #8b6a3e;border-radius:12px;padding:10px 12px;box-shadow:0 6px 24px #0005;font-size:14px;display:none}#vwPop a.sl{display:block;margin-top:8px;font-size:.9em;color:#2f5d3a;font-weight:700;text-decoration:none}#vwPop b{display:block;margin-bottom:6px}#vwPop button.sp{font:inherit;border:1.5px solid #8b6a3e;cursor:pointer;display:inline-block;background:#f3ead4;border-radius:8px;padding:3px 8px;margin:2px 3px 2px 0;font-weight:700}#vwPop i{font-style:normal;color:#8a6a3f;font-size:.8em;margin-left:3px}
-.vc .vp{background:#fff;border:1.5px solid #8a6a3f;border-radius:6px;padding:2px 6px;text-decoration:none;display:inline-flex;align-items:center}
+.vc.mon{flex-direction:column;align-items:flex-start;gap:4px;padding:6px 9px}.vc .r1,.vc .r2{display:flex;align-items:center;gap:5px}.vc .vs{background:var(--w);border:1.5px solid #8a6a3f;border-radius:6px;padding:2px 6px;cursor:pointer;display:inline-flex;align-items:center}#vwPop{position:fixed;z-index:99999;left:50%;bottom:48px;transform:translateX(-50%);max-width:min(92vw,420px);background:var(--w);border:2px solid #8b6a3e;border-radius:12px;padding:10px 12px;box-shadow:0 6px 24px #0005;font-size:14px;display:none}#vwPop a.sl{display:block;margin-top:8px;font-size:.9em;color:#2f5d3a;font-weight:700;text-decoration:none}#vwPop b{display:block;margin-bottom:6px}#vwPop button.sp{font:inherit;border:1.5px solid #8b6a3e;cursor:pointer;display:inline-block;background:var(--soft);border-radius:8px;padding:3px 8px;margin:2px 3px 2px 0;font-weight:700}#vwPop i{font-style:normal;color:#8a6a3f;font-size:.8em;margin-left:3px}
+.vc .vp{background:var(--w);border:1.5px solid #8a6a3f;border-radius:6px;padding:2px 6px;text-decoration:none;display:inline-flex;align-items:center}
 .vc .va{border:none;background:#2f5d3a;color:#fff;border-radius:6px;font-weight:900;padding:1px 6px;cursor:pointer}
-.vc.fam,.vc.any{border-style:dashed;background:#fffaf0;color:#8a7a60;font-size:12.5px}
+.vc.fam,.vc.any{border-style:dashed;background:var(--w)af0;color:#8a7a60;font-size:12.5px}
 .vc.root{background:linear-gradient(#2f5d3a,#244a2e);border-color:#1d3b25;color:#fff;font-size:18px;padding:14px 18px;border-radius:14px;box-shadow:0 3px 0 #1d3b25}
 .vw-hint{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(59,47,30,.8);color:#fff;font-size:12px;padding:5px 10px;border-radius:12px;pointer-events:none;max-width:92%;text-align:center}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>🐉 드래곤 퀘스트 몬스터즈 4 배합표 <small id="total"></small></h1>
-<div class="tabs"><button class="tab on" data-tab="m">🐉 몬스터 배합</button><button class="tab" data-tab="s">📘 스킬 318개</button></div>
+  <h1>🐉 드래곤 퀘스트 몬스터즈 4 배합표 <small id="total"></small><span class="htools" id="hTools"><button id="bCart" title="장바구니">🛒<span class="bd"></span></button><button id="bSm" title="글자 작게">A−</button><button id="bLg" title="글자 크게">A+</button><button id="bDark" title="다크 모드">🌙</button></span></h1>
+<div class="tabs"><button class="tab on" data-tab="m">🐉 몬스터</button><button class="tab" data-tab="s">📘 스킬</button><button class="tab" data-tab="f">🔍 재료로 찾기</button></div>
   <div class="search"><input id="q" type="search" placeholder="이름·초성·도감번호 (예: 헬크, ㅎㅋㄹ, 128)" autocomplete="off"></div>
+  <div class="chips" id="recent" style="display:none"></div>
   <div class="chips" id="famChips"></div>
   <div class="chips" id="rankChips"></div>
   <div class="chips" id="kindChips" style="display:none"></div>
 </div></header>
 <main><div class="wrap">
-  <div class="count" id="count"></div>
+  <div class="countbar"><span class="count" id="count"></span><select id="sortSel"><option value="rank">등급순</option><option value="no">도감번호순</option><option value="name">이름순</option></select></div>
   <div class="list" id="list"></div>
   <div class="foot">
     · <b>계통×계통</b> 배합은 "두 부모 중 하나가 그 랭크"일 때 나오는 일반 배합이에요. 예) 마왕의 사자 = 좀비계 × 악마계 (부모 중 하나 B랭크) → 호러 페이스(좀비 B) × 머맨(악마).<br>
     · <b>4체 배합</b>은 조부모 4마리가 맞으면 부모는 아무거나 OK.<br>
+    · 🛒 장바구니·♥ 즐겨찾기·가진 몬스터도 이 브라우저에만 저장돼요.<br>
     · ✔ 만듦 표시는 이 브라우저에만 저장돼요.<br>
     · 데이터 출처: <a href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters" target="_blank" rel="noopener">GameWith 드퀘몬4 한국어 위키</a> (2026-12 기준, 몬스터 580마리 · 스킬 318개 · 스카우트 장소 포함)
   </div>
+  <details class="how foot"><summary>📲 폰 홈 화면에 앱처럼 추가하는 법</summary><b>아이폰</b>: Safari로 열고 아래 공유 버튼(□↑) → <b>홈 화면에 추가</b><br><b>안드로이드</b>: Chrome 메뉴(⋮) → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b><br>주소는 <a href="https://dqm4.github.io/DQM4/">dqm4.github.io/DQM4</a> 로 열어야 해요.</details>
 </div></main>
 <div class="ov" id="ov"><div class="panel" id="panel"></div></div>
 <script>
@@ -177,7 +206,7 @@ function chips(){
   const fc=document.getElementById("famChips");
   fc.innerHTML=`<span class="chip ${fFam?"":"on"}" data-f="">전체</span>`+Object.keys(FAM).map(f=>`<span class="chip ${fFam===f?"on":""}" data-f="${f}"><span class="dot" style="background:var(${FAM[f]})"></span>${f}</span>`).join("");
   const rc=document.getElementById("rankChips");
-  rc.innerHTML=`<span class="chip ${fRank?"":"on"}" data-r="">전 랭크</span>`+RANKS.map(r=>`<span class="chip rkc rk ${r} ${fRank===r?"on":""}" data-r="${r}" style="color:${r==="S"?"#4a3300":"#fff"};border:none;display:inline-block;height:auto;min-width:34px;text-align:center">${r}</span>`).join("")+`<span class="chip ${fTodo?"on":""}" data-t="1">안 만든 것만</span>`;
+  rc.innerHTML=`<span class="chip ${fRank?"":"on"}" data-r="">전 랭크</span>`+RANKS.map(r=>`<span class="chip rkc rk ${r} ${fRank===r?"on":""}" data-r="${r}" style="color:${r==="S"?"#4a3300":"#fff"};border:none;display:inline-block;height:auto;min-width:34px;text-align:center">${r}</span>`).join("")+`<span class="chip ${fTodo?"on":""}" data-t="1">안 만든 것만</span><span class="chip fav ${fFav?"on":""}" data-h="1">♥ 즐겨찾기</span>`;
 }
 document.getElementById("famChips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;fFam=c.dataset.f||null;chips();render()};
 document.getElementById("rankChips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;if(c.dataset.t){fTodo=!fTodo}else fRank=c.dataset.r||null;chips();render()};
@@ -186,21 +215,22 @@ const NUM={"슬라임":1,"슬라임 소라빵":2,"슬라임 타워":3,"슬라임
 const pad=n=>String(n).padStart(3,"0");
 function render(){
   if(tab==="s")return renderSkills();
+  if(tab==="f")return renderFind();
   const s=q.value.replace(/\s/g,"");const isCho=s&&[...s].every(c=>CHO.includes(c));const nq=/^(no\.?|#)?\d+$/i.test(s)?parseInt(s.replace(/\D/g,""),10):null;
-  let arr=DATA.filter(m=>(!fFam||m.f===fFam)&&(!fRank||m.r===fRank)&&(!fTodo||!made.has(m.n))&&(!s||(nq!==null?NUM[m.n]===nq:(isCho?m._c.includes(s):m._k.includes(s)))));
-  arr.sort((a,b)=>RANKS.indexOf(a.r)-RANKS.indexOf(b.r)||a.n.localeCompare(b.n,"ko"));
+  let arr=DATA.filter(m=>(!fFam||m.f===fFam)&&(!fRank||m.r===fRank)&&(!fTodo||!made.has(m.n))&&(!fFav||favs.has(m.n))&&(!s||(nq!==null?NUM[m.n]===nq:(isCho?m._c.includes(s):m._k.includes(s)))));
+  arr.sort(sortMode==="no"?(a,b)=>NUM[a.n]-NUM[b.n]:sortMode==="name"?(a,b)=>a.n.localeCompare(b.n,"ko"):(a,b)=>RANKS.indexOf(a.r)-RANKS.indexOf(b.r)||a.n.localeCompare(b.n,"ko"));
   document.getElementById("count").textContent=`${arr.length}마리`;
-  document.getElementById("list").innerHTML=arr.map(m=>`<button class="row ${made.has(m.n)?"made":""}" data-n="${esc(m.n)}">${rk(m.r)}<span class="nm">${esc(m.n)}</span><span class="no">No.${pad(NUM[m.n])}</span>${fm(m.f)}</button>`).join("")||`<div class="empty">찾는 몬스터가 없어요</div>`;
+  document.getElementById("list").innerHTML=arr.map(m=>`<button class="row ${made.has(m.n)?"made":""}" data-n="${esc(m.n)}">${rk(m.r)}<span class="nm">${esc(m.n)}</span><span class="no">No.${pad(NUM[m.n])}</span>${favs.has(m.n)?'<span class="hrt">♥</span>':""}${fm(m.f)}</button>`).join("")||`<div class="empty">찾는 몬스터가 없어요</div>`;
 }
 document.getElementById("list").onclick=e=>{const r=e.target.closest(".row");if(!r)return;if(r.dataset.skill){const h=r.querySelector(".hit");return openSkill(r.dataset.skill,h?h.textContent.slice(2):null)}open(r.dataset.n)};
 
 // ---- detail / tree
 const ov=document.getElementById("ov"),panel=document.getElementById("panel");
 let cur=null;
-ov.onclick=e=>{if(e.target!==ov)return;if(back.length){const b=back.pop();b.k==="s"?openSkill(b.n):open(b.n)}else close()};
+ov.onclick=e=>{if(e.target!==ov)return;if(back.length){const b=back.pop();b.k==="c"?openCart():b.k==="s"?openSkill(b.n):open(b.n)}else close()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
-let back=[],curS=null;function close(){ov.classList.remove("show","top");cur=null;curS=null;back.length=0}
-function pushBack(){if(!ov.classList.contains("show"))return;back.push(curS?{k:"s",n:curS}:{k:"m",n:cur})}
+let back=[],curS=null;function close(){ov.classList.remove("show","top");cur=null;curS=null;curC=false;back.length=0}
+function pushBack(){if(!ov.classList.contains("show"))return;back.push(curC?{k:"c"}:curS?{k:"s",n:curS}:{k:"m",n:cur})}
 function recLabel(r,i){return r.t==="N"?"계통 배합":r.t==="Q"?"4체 배합":r.t==="O"?"기타 입수":`특수 배합${i}`}
 function nodeHTML(name,ctx){ // ctx: {path:Set, depth}
   if(name==="?")return `<div class="node unk">? <span class="note">위키 미표기</span></div>`;
@@ -232,12 +262,12 @@ function firstIdx(m){const i=m.rs.findIndex(r=>r.t==="S"||r.t==="Q");return i>=0
 function subHTML(m,path,depth,auto){return `<div class="sub" data-of="${esc(m.n)}" data-idx="${firstIdx(m)}">${recipeHTML(m,firstIdx(m),path,depth,auto)}</div>`}
 function pathOf(el){const s=new Set();let li=el.closest("li");while(li){if(li.dataset.name)s.add(li.dataset.name);li=li.parentElement.closest("li")}s.add(cur);return s}
 function open(name,auto){
-  AUTO_N=0;curS=null;
+  AUTO_N=0;curS=null;curC=false;if(!auto)pushRecent(name);
   const m=BY[name];cur=name;
   const uses=[...(USES[name]||[])].map(n=>BY[n]).sort((a,b)=>RANKS.indexOf(a.r)-RANKS.indexOf(b.r));
   panel.innerHTML=`<div class="ph">${rk(m.r)}<h2>${esc(m.n)}</h2><span class="no" style="color:#e9dfc4">No.${pad(NUM[m.n])}</span>${fm(m.f)}<button class="x" title="닫기">×</button></div>
   <div class="pb">
-   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn" id="vwOpen" style="background:#2f5d3a;color:#fff;border-color:#2f5d3a">🗺️ 게임식 배합도</button><button class="btn" id="all">🗺️ 맨 아래까지 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a></div>
+   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn ${favs.has(name)?"on":""}" id="fav">${favs.has(name)?"♥ 즐겨찾기 해제":"♡ 즐겨찾기"}</button><button class="btn ${cart.includes(name)?"on":""}" id="cartAdd">${cart.includes(name)?"🛒 담김 (빼기)":"🛒 장바구니 담기"}</button><button class="btn" id="shr">🔗 링크 복사</button><button class="btn" id="vwOpen" style="background:#2f5d3a;color:#fff;border-color:#2f5d3a">🗺️ 게임식 배합도</button><button class="btn" id="all">🗺️ 맨 아래까지 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a></div>
    <div class="cols"><div class="colL">
    <div class="sec">배합 방법</div>
    <div class="treewrap"><ul class="tree"><li><div class="node root"><b>${esc(m.n)}</b>${fm(m.f)}${rk(m.r)}</div>
@@ -255,6 +285,11 @@ panel.onclick=e=>{
   const t=e.target;
   if(t.closest(".x"))return close();
   if(t.id==="mk"){made.has(cur)?made.delete(cur):made.add(cur);saveMade();render();return open(cur)}
+  if(t.id==="fav"){favs.has(cur)?favs.delete(cur):favs.add(cur);sv("dqm4fav",[...favs]);render();return open(cur)}
+  if(t.id==="cartAdd"){const i=cart.indexOf(cur);i>=0?cart.splice(i,1):cart.push(cur);sv("dqm4cart",cart);applyPref();return open(cur)}
+  if(t.id==="shr"){const u=shareLink(cur);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{t.textContent="✅ 복사됐어요"},()=>{prompt("이 주소를 복사하세요",u)});return}
+  const cd=t.closest("[data-cdel]");if(cd){cart=cart.filter(x=>x!==cd.dataset.cdel);sv("dqm4cart",cart);applyPref();return openCart()}
+  if(t.id==="cartClr"){cart=[];sv("dqm4cart",cart);applyPref();return openCart()}
   if(t.id==="all")return openViewer(cur);
   if(t.id==="vwOpen")return openViewer(cur);
   const sk=t.closest("[data-skill]");if(sk){pushBack();return openSkill(sk.dataset.skill)}
@@ -278,8 +313,8 @@ const kc=document.getElementById("kindChips");
 function kchips(){kc.innerHTML=`<span class="chip ${fKind?"":"on"}" data-k="">전체</span>`+Object.keys(KLAB).map(k=>`<span class="chip ${fKind===k?"on":""}" data-k="${k}"><span class="kt ${k}" style="margin-right:4px">${KLAB[k]}</span>${SKILLS.filter(s=>s.t===k).length}</span>`).join("")}
 kc.onclick=e=>{const c=e.target.closest(".chip");if(!c)return;fKind=c.dataset.k||null;kchips();render()};
 document.querySelector(".tabs").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;tab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
-  const m=tab==="m";document.getElementById("famChips").style.display=m?"":"none";document.getElementById("rankChips").style.display=m?"":"none";kc.style.display=m?"none":"";
-  q.placeholder=m?"이름·초성·도감번호 (예: 헬크, ㅎㅋㄹ, 128)":"스킬 이름이나 특기 이름 (예: 차가운 눈길, 빙결의 주박)";q.value="";render()};
+  const m=tab==="m";document.getElementById("famChips").style.display=m?"":"none";document.getElementById("rankChips").style.display=m?"":"none";kc.style.display=tab==="s"?"":"none";document.getElementById("sortSel").style.display=m?"":"none";rec();
+  q.placeholder=tab==="f"?"가진 몬스터 이름 검색 (눌러서 추가)":m?"이름·초성·도감번호 (예: 헬크, ㅎㅋㄹ, 128)":"스킬 이름이나 특기 이름 (예: 차가운 눈길, 빙결의 주박)";q.value="";render()};
 
 const SX={"가디언":{"h":["시 골렘","던전 새우","황야 슈림프"],"m":"타국 마스터 바니걸에게 받기"},"각성 술사":{"h":[],"m":"혼돈 술사 + 흑기사를 각각 최대로 채우고 배합"},"갓 브레스":{"h":["무지개 공작","로열 블룸"],"m":"타국 마스터 바니걸에게 받기"},"거구":{"h":["기간트 힐스","거대 닭","점보 드라키"],"m":"타국 마스터 바니걸에게 받기"},"검성":{"h":[],"m":"흑기사 + 빛의 무희 포인트를 둘 다 최대로 채우고 배합"},"검술":{"h":["메탈 헌터","식인 사브르","데블 아머"],"m":"타국 마스터 바니걸에게 받기"},"검투사":{"h":["킬러 머신","소드 팬텀","즈시오마루","사탄 메일"],"m":"타국 마스터 바니걸에게 받기"},"검호 SP":{"h":[],"m":"빙염·풍염·폭빙·풍뢰의 검기 중 2개를 각각 최대(200)로 채우고 배합"},"게마":{"h":["게마"],"m":""},"고저스":{"h":["마담 콘","퓨전 주먹밥","슬롯 마신"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 9,000G"},"공격력 UP 1":{"h":["거대 나무망치","프테라노돈","그리즐리","가시돌이","립스","해골","V 점키마"],"m":"타국 마스터 바니걸에게 받기"},"공격력 UP 2":{"h":[],"m":"공격력 UP 1 포인트를 배합 때 합계 85까지 채우면 진화"},"공격력 UP 3":{"h":[],"m":"공격력 UP 2 포인트를 배합 때 합계 200까지 채우면 진화"},"공격력 UP 4":{"h":[],"m":"공격력 UP 3 포인트를 배합 때 합계 200까지 채우면 진화"},"공주":{"h":["꽃물총새","엠프사"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 8,000G"},"과학자":{"h":["케미컬 젤리"],"m":"타국 마스터 바니걸에게 받기"},"교란":{"h":["벌룬"],"m":"타국 마스터 바니걸에게 받기"},"구르고마":{"h":["구르고마"],"m":""},"구조 전문 히어로":{"h":["텔레비앙"],"m":""},"그랑 스펠 SP":{"h":[],"m":"어둠의 폭염 SP + 신성한 눈보라 SP를 각각 최대로 채우고 배합 / 클리어 후 에스타크 격파 증표"},"그랜드 브레스 SP":{"h":[],"m":"옥염·빙옥·브레스 마스터 중 2개를 최대로 채우고 배합"},"그레이날":{"h":["그레이날"],"m":""},"그린 소드":{"h":["선인장 볼","죽창병","퍼 래트","빈 파이터","가시덩굴 드래곤","주키냐"],"m":"타국 마스터 바니걸에게 받기"},"금술":{"h":["레버넌트","베리알","다크 크리스털"],"m":"타국 마스터 바니걸에게 받기"},"기사도":{"h":["슬라임 나이트","사령 기사","갑옷의 기사","본 나이트"],"m":"타국 마스터 바니걸에게 받기"},"기습":{"h":["비 라이더","독화살 두건"],"m":"타국 마스터 바니걸에게 받기"},"내추럴":{"h":["슬라임","그루터기 요괴","토마토마레","데블 파인","깨비언","양파 슬라임","부양수"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"눈보라":{"h":["고드름 슬라임","빙하 마신","예티","블리자드","베이비 뉴트","스노 드래곤","아이스 콘도르","드래곤 좀비"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"다우너":{"h":["춤추는 보석","애니멀 좀비","줄무늬 캣","덕스 빌","스워머","닭벼슬 뱀"],"m":"타국 마스터 바니걸에게 받기"},"다크 드레암":{"h":["다크 드레암"],"m":""},"다크 파이터":{"h":[],"m":"온라인 함께 싸우기 ★3 또는 이벤트 알에서 입수"},"다크호스":{"h":["고쿠류마루","사신 귀족"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 9,000G"},"대마왕 우르노가":{"h":["대마왕 우르노가"],"m":""},"댄서":{"h":["가지나라","둥둥 너구리","진흙 인형","깜짝 사탄"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 8,000G"},"데블 스마일":{"h":["블루 이터","페이스 볼","로즈 배틀러","드라키마","레드 이터"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 9,000G"},"데스 피사로":{"h":["데스 피사로"],"m":""},"데스타무아":{"h":["데스타무아"],"m":""},"도르마게스":{"h":["도르마게스"],"m":""},"도적":{"h":["도적 토끼","섀도 베이비"],"m":"타국 마스터 바니걸에게 받기"},"독 가드":{"h":["주먹밥 슬라임","버블 슬라임","해골"],"m":"타국 마스터 바니걸에게 받기"},"독설":{"h":["윙 스네이크","포이즌 리저드"],"m":"타국 마스터 바니걸에게 받기"},"돌머리":{"h":["꼭두각시 에그","가시돌이","빅 모아이","골드맨"],"m":"타국 마스터 바니걸에게 받기"},"드래곤 레이지":{"h":["설원룡","드래곤","와이번 도그"],"m":"타국 마스터 바니걸에게 받기"},"드래곤 소울":{"h":["드래곤 키즈","프테라노돈"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"디스트로이":{"h":["마왕의 사자","둘라한 나이트","데스 머신","데스 홀"],"m":"타국 마스터 바니걸에게 받기"},"디재스터":{"h":["크라곤"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 10,000G"},"땅 가드":{"h":["슬라임 트리","진흙 인형","진흙주륵"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"땅의 마음":{"h":["거대 쥐","머드 핸드","진흙주륵","스톤 슬라임"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"땅의 오의":{"h":[],"m":"땅의 마음 포인트를 배합 때 합계 100까지 채우면 진화"},"라미아":{"h":["라미아"],"m":""},"라이트닝":{"h":["선더 샤우트","연옥 천마"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 9,000G"},"란디올 대제":{"h":["란디올 대제"],"m":""},"레드 소드":{"h":["슬라임 베스","요괴 촛불","액스 드래곤","단풍 악동","캔서맨"],"m":"타국 마스터 바니걸에게 받기"},"록 스타":{"h":["골렘","메가잘 록"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 9,000G"},"마군사령관 호메로스":{"h":["마군사령관 호메로스"],"m":""},"마도":{"h":["라이언 헤드","사일레스"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"마비 가드":{"h":["일각 토끼"],"m":"타국 마스터 바니걸에게 받기"},"마빙벽":{"h":["라이오넥","세르게이나스","코아틀","데블 스노"],"m":"타국 마스터 바니걸에게 받기"},"마성":{"h":["블러드 레이디","바즈즈","게몬"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 9,000G"},"마술":{"h":["마법사","드롤 메이지","마법 영감","외눈박이 피에로","미니 데몬"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"마의 손길":{"h":["댕글러","실버 데블","악귀 미라","리빙 데드","해골로이드"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"마전사 루기우스":{"h":["마전사 루기우스"],"m":""},"매드 킬러":{"h":["이블 애플","킬러 머신 2","킬러 피켈","나이트 리치","클로서"],"m":"타국 마스터 바니걸에게 받기"},"매혹":{"h":["메이든 돌","어둠 하피","뽀뽀빠","팽글팽글 테일"],"m":"타국 마스터 바니걸에게 받기"},"머슬":{"h":["움직이는 석상","머슬 가드","버팔론","켄타라우스"],"m":"타국 마스터 바니걸에게 받기"},"명수왕 네르겔":{"h":["명수왕 네르겔"],"m":""},"무도":{"h":["무도"],"m":""},"무술":{"h":["격투 팬서","청죽 동자"],"m":"타국 마스터 바니걸에게 받기"},"무예 백반":{"h":["킬러 머신","캣 리벨리오","나이트 킹"],"m":"타국 마스터 바니걸에게 받기"},"물 가드":{"h":["슬라임","프로거"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"물의 마음":{"h":["프로거","펄 슬라임","시 메다","캬오스","돌고래 초롱","돌격 물고기"],"m":"타국 마스터 바니걸에게 받기"},"물의 안식":{"h":["해골 해파리","소용돌이 킹","네레우스","니들 돌핀"],"m":"타국 마스터 바니걸에게 받기"},"물의 오의":{"h":[],"m":"물의 마음 포인트를 배합 때 두 부모 합계 100까지 채우면 진화 (계승 때 「물의 오의」 선택)"},"미끈미끈":{"h":["드롤","립스","테일 이터"],"m":"타국 마스터 바니걸에게 받기"},"미라클 가드 SP":{"h":[],"m":"타국 마스터 바니걸에게 받기"},"미스테리어스":{"h":["소이 솔저","시든꽃 드라고","왕의 묘지기","젤리맨","얼룩 슬라임 베스","염라의 사자"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 9,000G"},"민첩함 UP 1":{"h":["멍멍덕","일각 토끼","스키퍼","긴목 족제비","픽키","기즈모","줄무늬 캣","그리디 캣"],"m":"타국 마스터 바니걸에게 받기"},"민첩함 UP 2":{"h":[],"m":"민첩함 UP 1 포인트를 배합 때 합계 85까지 채우면 진화"},"민첩함 UP 3":{"h":[],"m":"민첩함 UP 2 포인트를 배합 때 합계 200까지 채우면 진화"},"민첩함 UP 4":{"h":[],"m":"민첩함 UP 3 포인트를 배합 때 합계 200까지 채우면 진화"},"밀드라스":{"h":["밀드라스"],"m":""},"바라모스":{"h":["바라모스"],"m":""},"바람 가드":{"h":["픽키","기즈모"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"바람의 가호":{"h":["구름 대왕"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 9,000G"},"바람의 마음":{"h":["기즈모","요괴 바람","드루이드","윙치키","베이비 클라우드"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"바람의 오의":{"h":[],"m":"바람의 마음 포인트를 배합 때 두 부모 합계 100까지 채우면 진화 (계승 때 「바람의 오의」 선택)"},"바람의 춤":{"h":[],"m":"온라인 함께 싸우기 ★3 또는 이벤트 알에서 입수"},"방랑자":{"h":["심안 너구리","풍뢰 슬라임"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 9,000G"},"방심 불가":{"h":["이블 마스터","스타 키메라"],"m":"타국 마스터 바니걸에게 받기"},"방어":{"h":["덴타사우루스","군대 게","아이언 터틀","코드라","슬라임팽이"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"방해꾼":{"h":["문 페이스","식인초","버블 킹","밤의 제왕"],"m":"타국 마스터 바니걸에게 받기"},"백룡왕":{"h":["백룡왕"],"m":""},"밴디트":{"h":["브라우니","산적 울프","드래곤 매드","키스마"],"m":"타국 마스터 바니걸에게 받기"},"버닝":{"h":["배틀 렉스","불꽃의 전사","블러드 옥스"],"m":"타국 마스터 바니걸에게 받기"},"번개 가드 SP":{"h":[],"m":"전격 가드 + 빛 가드를 각각 최대로 채우고 배합"},"벌레의 경고":{"h":["캐터필러","청벌 기병","거대 전갈"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"베놈":{"h":["아라크라트로"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 9,000G"},"보머":{"h":["폼폼밤","벌룬바","그레이트 봄버"],"m":"타국 마스터 바니걸에게 받기"},"봉인 가드":{"h":["슬라임팽이","거대 까마귀"],"m":"타국 마스터 바니걸에게 받기"},"부온":{"h":["부온"],"m":""},"불 가드":{"h":["거대 쥐","꼬마 랜턴"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"불의 마음":{"h":["메탈 슬라임","메라 고스트","꼬마 랜턴","고양이 마도사","히트 기즈모"],"m":"타국 마스터 바니걸에게 받기"},"불의 오의":{"h":[],"m":"불의 마음 포인트를 배합 때 두 부모 합계 100까지 채우면 진화 (계승 때 「불의 오의」 선택)"},"불장난":{"h":["마그마 슬라임","플레임","도깨비불"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"브레스 마스터":{"h":[],"m":"숨결 포인트를 배합 때 합계 100까지 채우면 진화 / 타국 마스터 바니걸"},"블루 소드":{"h":["옥토리치","문어멧","스컬 라이더","망령 검사","우파 솔저"],"m":"타국 마스터 바니걸에게 받기"},"빙결 가드":{"h":["코드라","그리즐리"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"빙결의 마음":{"h":["프리즈냐옹","알퐁","스노임","프로스트 기즈모","빅 아이"],"m":"타국 마스터 바니걸에게 받기"},"빙결의 오의":{"h":[],"m":"빙결의 마음 포인트를 배합 때 두 부모 합계 100까지 채우면 진화 (계승 때 「빙결의 오의」 선택)"},"빙염의 검기":{"h":[],"m":"레드 소드(120) + 블루 소드(120)를 각각 최대로 채우고 배합"},"빙옥":{"h":[],"m":"눈보라 포인트를 배합 때 합계 100까지 채우면 진화"},"빛 가드":{"h":["만드라"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"빛의 마음":{"h":["활짝꽃 드라고","가루다","클리오네온"],"m":"타국 마스터 바니걸에게 받기"},"빛의 무희":{"h":[],"m":"신출내기 술사 + 바람의 춤을 각각 최대로 채우고 배합"},"빛의 오의":{"h":[],"m":"빛의 마음 포인트를 배합 때 두 부모 합계 100까지 채우면 진화 (계승 때 「빛의 오의」 선택)"},"삐삐몬":{"h":["삐삐몬"],"m":""},"사룡군왕 가린가":{"h":["사룡군왕 가린가"],"m":""},"사무라이":{"h":["방랑 판다","시체 무사"],"m":"타국 마스터 바니걸에게 받기"},"사신 니즈젤파":{"h":["사신 니즈젤파"],"m":""},"사악":{"h":["미믹","섀도 사탄","다크 킹","지옥의 양파","뻣뻣 코튼"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 9,000G"},"사흑조 테펠":{"h":["사흑조 테펠"],"m":""},"서지타우스":{"h":["서지타우스"],"m":""},"서포터":{"h":["킬러 콘","꼬챙이 트윈스"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"선두":{"h":["등롱병"],"m":"타국 마스터 바니걸에게 받기"},"선술":{"h":["봉래 대왕"],"m":"타국 마스터 바니걸에게 받기"},"성조 엘로":{"h":["성조 엘로"],"m":""},"성조 테펠":{"h":["성조 테펠"],"m":""},"소서러":{"h":["악마 신관","아크 메이지","발바로사"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 9,000G"},"수마":{"h":["꿈으롱","귀면 도사"],"m":"타국 마스터 바니걸에게 받기"},"수면 가드":{"h":["그루터기 요괴","줄무늬 캣"],"m":"타국 마스터 바니걸에게 받기"},"수병":{"h":["시 도그","대왕 오징어","심해룡"],"m":"타국 마스터 바니걸에게 받기"},"수비력 UP 1":{"h":["슬라임","거대 쥐","슬라임팽이","기간트 힐스","슬라임 타워","텔레비앙"],"m":"타국 마스터 바니걸에게 받기"},"수비력 UP 2":{"h":[],"m":"수비력 UP 1 포인트를 배합 때 합계 85까지 채우면 진화"},"수비력 UP 3":{"h":[],"m":"수비력 UP 2 포인트를 배합 때 합계 200까지 채우면 진화"},"수비력 UP 4":{"h":[],"m":"수비력 UP 3 포인트를 배합 때 합계 200까지 채우면 진화"},"수예":{"h":["프티아논","아쿠아 슬라임","시체 쏨뱅이","미역 왕자","머맨"],"m":"타국 마스터 바니걸에게 받기"},"수호신":{"h":["골든 슬라임","카카론","하늘의 문지기","메카번"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 10,000G"},"수호자 라즈번":{"h":["수호자 라즈번"],"m":""},"숨결":{"h":["드래고 슬라임","스카이 드래곤","빅 해트","스마일 리저드","돈브레로","슬라임 브레스"],"m":""},"슈퍼 가드 SP":{"h":[],"m":"슈퍼 가드의 증표 (작은 메달 80개 교환) / 타국 마스터 바니걸"},"슈퍼 회복 SP":{"h":[],"m":"HP 회복·이상 회복·전체 회복 중 2개를 각각 최대(200)로 채우고 배합"},"스릴러":{"h":["메다","스컬거루","식인 상자"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 8,000G"},"스위트":{"h":["슬라임 소라빵","꿀꺽 사과"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 8,000G"},"스턴":{"h":["저릿 해파리"],"m":"타국 마스터 바니걸에게 받기"},"스톰":{"h":["외톨이 메탈","아크 데몬","앵클 혼"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 9,000G"},"스파클":{"h":["선더 프로그","슬라임 보그"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 9,000G"},"슬라 포스":{"h":["슬라임","버블 슬라임"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"슬레이어":{"h":["해골 검사","둘라한","칼잡이 무초","칸다타","육손 새우"],"m":"타국 마스터 바니걸에게 받기"},"승천하는 용":{"h":[],"m":"용의 편린 + 바람의 춤을 각각 최대로 채우고 배합"},"시기군왕 졸데":{"h":["시기군왕 졸데"],"m":""},"시도":{"h":["시도"],"m":""},"신":{"h":["신"],"m":""},"신룡":{"h":["신룡"],"m":""},"신비":{"h":["봉황"],"m":""},"신성":{"h":["유니콘"],"m":"타국 마스터 바니걸에게 받기"},"신성한 눈보라 SP":{"h":[],"m":"물·바람·빙결·전격·빛의 오의 중 2개를 각각 최대로 채우고 배합 / 클리어 후 이블 격파 증표"},"신속":{"h":["오크"],"m":"타국 마스터 바니걸에게 받기"},"신수 카샬":{"h":["신수 카샬"],"m":""},"신예":{"h":["크샤라미","피치 킹"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 10,000G"},"신의 사자":{"h":["엔젤곤"],"m":"타국 마스터 바니걸에게 받기"},"신출내기 술사":{"h":[],"m":"온라인 함께 싸우기 ★3 또는 이벤트 알에서 입수"},"심해":{"h":["클리오 드래곤","헬 다이버"],"m":"타국 마스터 바니걸에게 받기"},"아이돌":{"h":["소라빵 화이트","포토지엔"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 9,000G"},"아이스반":{"h":["호크 블리자드","스노 그리폰","블리자드맨","스컬돈"],"m":"타국 마스터 바니걸에게 받기"},"아크로배트":{"h":["코스모 캔디","슬라임 조커"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 9,000G"},"악령":{"h":["이블 스피리츠","암야의 악령"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"악마의 속삭임":{"h":["모몬","베이비 사탄","임프"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"악마의 포로":{"h":["크레이브 사탄"],"m":""},"악취":{"h":["긴목 족제비","독항아리 드래곤","요괴 버섯","악버섯","가스 밍크"],"m":"타국 마스터 바니걸에게 받기"},"안티 브레스":{"h":["방황하는 갑옷","뼈 리더"],"m":"타국 마스터 바니걸에게 받기"},"안티 스펠":{"h":["왕눈알","나이트 워커","캣 플라이","스펙테트"],"m":"타국 마스터 바니걸에게 받기"},"암룡 바르바루스":{"h":["암룡 바르바루스"],"m":""},"암흑":{"h":["섀도 팬서","지옥의 파수꾼","이블 오닉스"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 9,000G"},"암흑신 랩손":{"h":["암흑신 랩손"],"m":""},"야습":{"h":["킬러 스토커","검은 모모자"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 9,000G"},"약체화 가드":{"h":["멍멍덕","프테라노돈"],"m":"타국 마스터 바니걸에게 받기"},"어둠 가드":{"h":["드라키","모몬"],"m":"타국 마스터 바니걸에게 받기"},"어둠의 마음":{"h":["드라키","꽁꽁 어둠"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"어둠의 오의":{"h":[],"m":"어둠의 마음 포인트를 배합 때 두 부모 합계 100까지 채우면 진화 (계승 때 「어둠의 오의」 선택)"},"어둠의 전사":{"h":["하데스 나이트","자미"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"어둠의 폭염 SP":{"h":[],"m":"불·땅·어둠·폭발의 오의 중 2개를 각각 최대로 채우고 배합 / 클리어 후 게마 격파 증표"},"어새신":{"h":["릴리펏","우물 마신","찰칵 새","어새신 클로"],"m":"타국 마스터 바니걸에게 받기"},"어퍼":{"h":["크로코마치","박스 슬라임","방울 벌레","드럼 고트"],"m":"타국 마스터 바니걸에게 받기"},"언데드":{"h":["고스트","미라맨","요괴 불가사리","썩은 시체","해골","나이트 윕스","스컬 서펀트"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"업화":{"h":["야마타노오로치","킹 리저드","타르 킹","블랙 드래곤"],"m":"타국 마스터 바니걸에게 받기"},"에스타크":{"h":["에스타크"],"m":""},"에스퍼":{"h":["타임 마스터"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 9,000G"},"엔터테이너":{"h":["복주머니","크라운 헤드"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 8,000G"},"열광":{"h":["울프 드래곤","헬즈 크로"],"m":"타국 마스터 바니걸에게 받기"},"열화":{"h":["블러드 미스트","메살라"],"m":"타국 마스터 바니걸에게 받기"},"옐로 소드":{"h":["얼룩 슬라임","타이거맨","퐁듀"],"m":"타국 마스터 바니걸에게 받기"},"오르고 데미라":{"h":["오르고 데미라"],"m":""},"옥염":{"h":[],"m":"화염 포인트를 배합 때 합계 100까지 채우면 진화"},"와일드":{"h":["얼룩 킹","모히칸트","보스 가름","윙 타이거"],"m":"타국 마스터 바니걸에게 받기"},"완강":{"h":["스톤맨"],"m":"타국 마스터 바니걸에게 받기"},"왕도":{"h":["메탈 킹","골든 골렘","킹 슬라임"],"m":"타국 마스터 바니걸에게 받기"},"왕자":{"h":["리저드맨","자일"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 8,000G"},"요마군왕 부기":{"h":["요마군왕 부기"],"m":""},"요정":{"h":["만드라","페어리 드래곤"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 8,000G"},"용기":{"h":["마스터 슬라임","푸온"],"m":"타국 마스터 바니걸에게 받기"},"용신왕":{"h":["용신왕"],"m":""},"용암 가드 SP":{"h":[],"m":"불 가드 + 땅 가드를 각각 최대로 채우고 배합"},"용왕":{"h":["용왕"],"m":""},"용의 편린":{"h":[],"m":"온라인 함께 싸우기 ★3 또는 이벤트 알에서 입수"},"울트라 가드 SP":{"h":[],"m":"울트라 가드의 증표 (작은 메달 90개 교환) / 타국 마스터 바니걸"},"워리어":{"h":["솔저 블루","정글러","오거"],"m":"타국 마스터 바니걸에게 받기"},"원념":{"h":["와이트 킹","호러 페이스","데드 엠퍼러","저주 술사","황천의 불꽃","유령 선장"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 9,000G"},"유빙 가드 SP":{"h":[],"m":"빙결 가드 + 물 가드를 각각 최대로 채우고 배합"},"유혹의 향기":{"h":["길티 버블"],"m":""},"이블":{"h":["이블"],"m":""},"이블 코튼몬":{"h":["이블 코튼몬"],"m":""},"이블 프리스트":{"h":["이블 프리스트"],"m":""},"이상 회복":{"h":["키메라","그렘린"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"인텔리":{"h":["블랙 베지터","용 박사","웨일 메이지"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 9,000G"},"일루전":{"h":["코스모 팬텀"],"m":"타국 마스터 바니걸에게 받기"},"자기희생":{"h":["도토리 베이비","폭탄 바위","일각 용"],"m":"타국 마스터 바니걸에게 받기"},"자애":{"h":["베호마 슬라임"],"m":"타국 마스터 바니걸에게 받기"},"자연의 아이":{"h":["꼬마 죽순","메마른 회전초"],"m":"타국 마스터 바니걸에게 받기"},"장난":{"h":["멍멍덕","개구쟁이 두더지","훌쩍 코볼트","다크 슬라임","짜증 코볼트"],"m":"타국 마스터 바니걸에게 받기"},"재머":{"h":["알미라지","스키퍼","덕카이트","스모크","미스터리 돌"],"m":"타국 마스터 바니걸에게 받기"},"저스티스":{"h":["메탈 라이더"],"m":"타국 마스터 바니걸에게 받기"},"전격 가드":{"h":["고스트","메탈 슬라임","기간트 힐스"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"전격의 마음":{"h":["슬라임 타워","쑥쑥 슬라임","데스 스파크"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 8,000G"},"전격의 오의":{"h":[],"m":"전격의 마음 포인트를 배합 때 두 부모 합계 100까지 채우면 진화 (계승 때 「전격의 오의」 선택)"},"전귀":{"h":["규메이 장군","드래곤 머신"],"m":"타국 마스터 바니걸에게 받기"},"전체 회복":{"h":["슬라임 베호마즌","슬라임 페어리","헬 콘도르","경단 슬라임"],"m":"타국 마스터 바니걸에게 받기"},"절망":{"h":["마왕의 그림자","사신의 아이"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 10,000G"},"제너럴":{"h":["슬라임 제너럴"],"m":"타국 마스터 바니걸에게 받기"},"조마":{"h":["조마"],"m":""},"주박":{"h":["사탄 헬름","헬 비스트"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 9,000G"},"죽음의 유혹":{"h":["항아리 괴물","데스콜피온"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 9,000G"},"즉사 가드":{"h":["모몬자","립스"],"m":"타국 마스터 바니걸에게 받기"},"진 사흑조 테펠":{"h":["진 사흑조 테펠"],"m":""},"진흙":{"h":["진흙탕이","에테폰게"],"m":"타국 마스터 바니걸에게 받기"},"짐승의 길":{"h":["모몬자","일각 토끼","베이비 팬서","레드람쥐"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"차가운 눈길":{"h":["미리엘라","리즐렛","메르토아","눈의 여왕"],"m":""},"차원룡":{"h":["차원룡"],"m":""},"참된 마음의 전사":{"h":["패밀리 나이트"],"m":""},"천무":{"h":[],"m":"승천하는 용 + 빛의 무희를 각각 최대(200)로 채우고 배합"},"천하장사":{"h":["거대 나무망치","앤트 베어","데몬 레슬러"],"m":""},"철귀군왕 키라골드":{"h":["철귀군왕 키라골드"],"m":""},"철벽":{"h":["실드 오거","슬라임 카르고","거북곤"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"철인":{"h":["메탈 드래곤","프로토 킬러","강철 마인"],"m":"타국 마스터 바니걸에게 받기"},"총명함 UP 1":{"h":["모몬","만드라","슬라임 트리","그루터기 요괴","거대 까마귀","임프","훌쩍 코볼트","크레이브 사탄"],"m":"타국 마스터 바니걸에게 받기"},"총명함 UP 2":{"h":[],"m":"총명함 UP 1 포인트를 배합 때 합계 85까지 채우면 진화"},"총명함 UP 3":{"h":[],"m":"총명함 UP 2 포인트를 배합 때 합계 200까지 채우면 진화"},"총명함 UP 4":{"h":[],"m":"총명함 UP 3 포인트를 배합 때 합계 200까지 채우면 진화"},"충격 가드 SP":{"h":[],"m":"땅 가드 + 폭발 가드를 각각 최대로 채우고 배합 / 타국 마스터 바니걸"},"카니발":{"h":["빅 모몬자","블루베리노","앰버 비트","화이트 비트","댄스 니들"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 9,000G"},"카리스마":{"h":["돈 두더반니","킬러 아머","오크 킹","슈프링거","가짜 태후"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 9,000G"},"카오스":{"h":["킹 조커","대장 고스트"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 9,000G"},"커스":{"h":["인면수","섀도","대롱대롱 악마","저주의 마스크"],"m":"타국 마스터 바니걸에게 받기"},"케이론":{"h":["케이론"],"m":""},"코로코로 소울":{"h":["코로코로용"],"m":""},"코튼몬":{"h":["코튼몬"],"m":""},"큐피드":{"h":["별사탕","복슬야수","휘핑 고스트","엔젤 슬라임"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 8,000G"},"크러셔":{"h":["기간테스","기간트 드래곤"],"m":"타국 마스터 바니걸에게 받기"},"킬러 마징가":{"h":["킬러 마징가"],"m":""},"타락천사 엘기오스":{"h":["타락천사 엘기오스"],"m":""},"터미네이터":{"h":["헬 크러셔","아틀라스","사신의 기사"],"m":"타국 마스터 바니걸에게 받기"},"투신":{"h":["헬 버틀러","고레온 장군","바르바르"],"m":"타국 마스터 바니걸에게 받기"},"트로피컬":{"h":["트로피컬 슬라임"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 8,000G"},"트리키":{"h":["꼬마 매듭","흉내쟁이"],"m":"타국 마스터 바니걸에게 받기"},"파워탱글":{"h":["슬라피","슬라임 팽","쑥쑥 베스"],"m":"타국 마스터 바니걸에게 받기"},"파천황":{"h":["아르곤 그레이트","그렌델"],"m":"타국 마스터 바니걸에게 받기"},"팝 스타":{"h":["피에로 슬라임","펑키 버드"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 9,000G"},"패닉":{"h":["악마의 항아리","데스 자칼"],"m":"타국 마스터 바니걸에게 받기"},"패룡":{"h":[],"m":"혼돈 술사 + 승천하는 용을 각각 최대로 채우고 배합"},"패해군왕 자코라":{"h":["패해군왕 자코라"],"m":""},"평정심":{"h":["주먹밥 슬라임"],"m":"타국 마스터 바니걸에게 받기"},"폭거":{"h":["그리즐리","대시런","사나운 우조","사나운 수호견","성난 채피"],"m":"타국 마스터 바니걸에게 받기"},"폭군":{"h":["기간트 몽키","기가 데몬","킹 레오","카이저 마무"],"m":"타국 마스터 바니걸에게 받기"},"폭발 가드":{"h":["거대 나무망치","가시돌이"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 8,000G"},"폭발의 마음":{"h":["디저트 데몬","폭탄 베이비","랜드 세일러"],"m":"타국 마스터 바니걸에게 받기"},"폭발의 오의":{"h":[],"m":"폭발의 마음 포인트를 배합 때 두 부모 합계 100까지 채우면 진화 (계승 때 「폭발의 오의」 선택)"},"폭빙의 검기":{"h":[],"m":"블루 소드(120) + 옐로 소드(120)를 각각 최대로 채우고 배합"},"폭풍":{"h":["록조","게리온","샨타크"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 9,000G"},"폭풍 가드 SP":{"h":[],"m":"폭발 가드 + 바람 가드를 각각 최대로 채우고 배합"},"풍뢰의 검기":{"h":[],"m":"옐로 소드(120) + 그린 소드(120)를 각각 최대로 채우고 배합"},"풍염의 검기":{"h":[],"m":"레드 소드(120) + 그린 소드(120)를 각각 최대로 채우고 배합"},"프레데터":{"h":["사막 고래","맨이터"],"m":"타국 마스터 바니걸에게 받기"},"프로텍트":{"h":["지옥의 집게발","크리스털 슬라임","전갈 아머","데스 펙텔"],"m":"타국 마스터 바니걸에게 받기"},"프리 스타일":{"h":["그리디 캣"],"m":""},"프리즈":{"h":["스노 호문쿨루스"],"m":"타국 마스터 바니걸에게 받기"},"플레어":{"h":["화식조","보봉가","거북곤 로드","바작스"],"m":"타국 마스터 바니걸에게 받기"},"하곤":{"h":["하곤"],"m":""},"하늘의 은혜":{"h":["도메디","갓 라이더"],"m":""},"한일자":{"h":["가고일","킬러 팬서","소드 드래곤"],"m":"타국 마스터 바니걸에게 받기"},"해왕":{"h":["그라코스"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 10,000G"},"헤비급":{"h":["파옴","메가톤 케일"],"m":"타국 마스터 바니걸에게 받기"},"헬 브레스":{"h":["다스 드래곤","안드레알","킹 히드라","마견 레오팔드","바라모스 좀비"],"m":"타국 마스터 바니걸에게 받기"},"현자":{"h":["그랑 슬라임","게르닉 장군"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 10,000G"},"호걸":{"h":["보스 트롤","암 라이언","대장 나무망치","곤봉 요괴","마무","곤즈"],"m":"타국 마스터 바니걸에게 받기"},"호신술":{"h":["오션 클로","실드 히포","메탈 스콜피온"],"m":"타국 마스터 바니걸에게 받기"},"호흡술":{"h":["그레이트 드래곤","대왕 두꺼비"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(목요일) 증표 9,000G"},"혼돈 술사":{"h":[],"m":"신출내기 술사 + 다크 파이터를 각각 최대로 채우고 배합"},"혼란 가드":{"h":["거대 닭","훌쩍 코볼트"],"m":"타국 마스터 바니걸에게 받기"},"화염":{"h":["용암 마신","풍선 드래곤","슬라임 타르","딩딩용","석탄팽이"],"m":"타국 마스터 바니걸에게 받기"},"환혹 가드":{"h":["긴목 족제비","머드 핸드","임프"],"m":"타국 마스터 바니걸에게 받기"},"황제":{"h":["슬라임 엠퍼러","용왕"],"m":"타국 마스터 바니걸에게 받기"},"회오리바람":{"h":["픽키","거대 까마귀","날개 슬라임","잘그닭꼬꼬"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(토요일) 증표 8,000G"},"회전 춤":{"h":["스핀 슬라임"],"m":"타국 마스터 바니걸에게 받기 / 통신 상점(금요일) 증표 9,000G"},"휴식 가드":{"h":["인면수","스키퍼","슬라임 타워"],"m":"타국 마스터 바니걸에게 받기"},"흉의 단장 구르고마":{"h":["흉의 단장 구르고마"],"m":""},"흑기사":{"h":[],"m":"다크 파이터 + 용의 편린을 각각 최대로 채우고 배합"},"흑백 가드 SP":{"h":[],"m":"빛 가드 + 어둠 가드를 각각 최대로 채우고 배합"},"히어로":{"h":["드래곤 라이더"],"m":"타국 마스터 바니걸에게 받기"},"HP 회복":{"h":["호이미 슬라임","픽시 드래곤"],"m":""},"HP UP 1":{"h":["주먹밥 슬라임","모몬","버블 슬라임","메탈 슬라임","머드 핸드","코드라","프로거","진흙 인형","진흙주륵","패밀리 나이트"],"m":"타국 마스터 바니걸에게 받기"},"HP UP 2":{"h":[],"m":"HP UP 1 포인트를 배합 때 합계 85까지 채우면 진화"},"HP UP 3":{"h":[],"m":"HP UP 2 포인트를 배합 때 합계 200까지 채우면 진화"},"HP UP 4":{"h":[],"m":"HP UP 3 포인트를 배합 때 합계 200까지 채우면 진화"},"MP 흡수 가드":{"h":["페어리 드래곤","메다"],"m":"타국 마스터 바니걸에게 받기"},"MP UP 1":{"h":["드라키","고스트","인면수","거대 닭","페어리 드래곤","메다","꼬마 랜턴","길티 버블"],"m":"타국 마스터 바니걸에게 받기"},"MP UP 2":{"h":[],"m":"MP UP 1 포인트를 배합 때 합계 85까지 채우면 진화"},"MP UP 3":{"h":[],"m":"MP UP 2 포인트를 배합 때 합계 200까지 채우면 진화"},"MP UP 4":{"h":[],"m":"MP UP 3 포인트를 배합 때 합계 200까지 채우면 진화"},"V 파워":{"h":["V 점키마"],"m":""}};const SCOUT={"슬라임":"메마른 지방·바싹 황야","슬라임 타워":"메마른 지방·메마른 평원; 메마른 지방·눅눅 습지","슬라임팽이":"메마른 지방·눅눅 습지","슬라임 트리":"통나무 지방·남국 해안","펄 슬라임":"통나무 지방·남국 해안","버블 슬라임":"메마른 지방·침묵의 사당 지하 1층","호이미 슬라임":"통나무 지방·남국 해안; 통나무 지방·소용돌이 해저","만드라":"메마른 지방·메마른 평원","아쿠아 슬라임":"통나무 지방·남국 해안; 통나무 지방·소용돌이 해저","슬라임 카르고":"통나무 지방·침몰선","양파 슬라임":"거대수 지방·녹황색 평원","트로피컬 슬라임":"통나무 지방·남국 해안","얼룩 슬라임":"거대수 지방·넥타리아 호수","주먹밥 슬라임":"수풀림 지방·기계 장치 정원","저릿 해파리":"서릿벌 지방·깡깡 빙하","스톤 슬라임":"수풀림 지방·시덴 다랑논","스핀 슬라임":"서릿벌 지방·칼바람 설원; 서릿벌 지방·폭설산","다크 슬라임":"거대수 지방·비탄의 둥지","토마토마레":"거대수 지방·넥타리아 호수; 거대수 지방·풍작의 신전","메탈 슬라임":"메마른 지방·메마른 평원 외 여러 곳","슬라임 팽":"거대수 지방·주렁주렁 대지","슬라임 브레스":"서릿벌 지방·폭설산 (밤)","슬라임 보그":"거대수 지방·비탄의 둥지","슬라피":"수풀림 지방·비원의 대나무 숲; 시덴 다랑논; 기계 장치 정원","고드름 슬라임":"서릿벌 지방·깡깡 빙하","피에로 슬라임":"서릿벌 지방·재앙의 탑 2·3층","슬라임 페어리":"거대수 지방·파인 팰리스","외톨이 메탈":"서릿벌 지방·깡깡 빙하 외 여러 곳","얼룩 킹":"거대수 지방·넥타리아 호수","슬라임 제너럴":"거대수 지방·넥타리아 호수 (강적)","메탈 킹":"거대수 지방·녹황색 평원; 넥타리아 호수; 주렁주렁 대지","코드라":"메마른 지방·메마른 평원","닭벼슬 뱀":"거대수 지방·녹황색 평원; 넥타리아 호수; 주렁주렁 대지 (낮)","활짝꽃 드라고":"통나무 지방·남국 해안","페어리 드래곤":"메마른 지방·눅눅 습지","프테라노돈":"메마른 지방·바싹 황야 (낮)","아이언 터틀":"통나무 지방·소용돌이 해저 (낮)","윙 스네이크":"통나무 지방·남국 해안","캬오스":"통나무 지방·소용돌이 해저 (통 한정)","크로코마치":"통나무 지방·남국 해안 (낮)","스마일 리저드":"통나무 지방·남국 해안; 소용돌이 해저 (통 한정)","기간트 힐스":"메마른 지방·바싹 황야 (강적)","드래곤":"통나무 지방·남국 해안 (강적)","리저드맨":"수풀림 지방·기계 장치 정원","베이비 뉴트":"서릿벌 지방·폭설산","액스 드래곤":"거대수 지방·녹황색 평원","심해룡":"통나무 지방·소용돌이 해저 (강적)","스노 드래곤":"서릿벌 지방·폭설산","설원룡":"서릿벌 지방·깡깡 빙하; 칼바람 설원 (낮)","벌룬바":"거대수 지방·파인 팰리스 상층","와이번 도그":"수풀림 지방·시덴 다랑논 (강적)","샨타크":"서릿벌 지방·깡깡 빙하 (강적)","보스 가름":"거대수 지방·녹황색 평원 (호박 한정); 넥타리아 호수 (수박 한정); 주렁주렁 대지 (사과 한정)","보봉가":"거대수 지방·주렁주렁 대지","킹 리저드":"거대수 지방·비탄의 둥지 11~15층","하데스 나이트":"거대수 지방·비탄의 둥지 12~15층","거대 까마귀":"메마른 지방·바싹 황야; 메마른 평원","거대 닭":"메마른 지방·메마른 평원","스워머":"수풀림 지방·시덴 다랑논","테일 이터":"통나무 지방·소용돌이 해저 (낮)","꽃물총새":"통나무 지방·남국 해안","픽키":"메마른 지방·메마른 평원; 눅눅 습지 (풀숲 한정)","프티아논":"통나무 지방·남국 해안 (낮)","프로거":"메마른 지방·눅눅 습지","사나운 우조":"수풀림 지방·시덴 다랑논","옥토리치":"통나무 지방·남국 해안; 소용돌이 해저","요괴 바람":"수풀림 지방·비원의 대나무 숲","킬러 콘":"거대수 지방·녹황색 평원; 넥타리아 호수","군대 게":"통나무 지방·소용돌이 해저","캔서맨":"통나무 지방·침몰선","가루다":"수풀림 지방·시덴 다랑논 (낮)","꼬마 죽순":"수풀림 지방·비원의 대나무 숲","문어멧":"통나무 지방·침몰선 상층","돌격 물고기":"통나무 지방·침몰선 상층","이블 애플":"거대수 지방·주렁주렁 대지; 파인 팰리스 하층","스노 그리폰":"서릿벌 지방·폭설산 (낮)","비 라이더":"거대수 지방·풍작의 신전","지옥의 양파":"거대수 지방·넥타리아 호수 (낮)","블랙 베지터":"거대수 지방·녹황색 평원","블루베리노":"거대수 지방·넥타리아 호수; 풍작의 신전","호크 블리자드":"거대수 지방·비탄의 둥지 12~15층","마담 콘":"거대수 지방·풍작의 신전 1·2층","맨이터":"거대수 지방·비탄의 둥지 8~12층","개구쟁이 두더지":"서릿벌 지방·깡깡 빙하; 칼바람 설원","일각 토끼":"메마른 지방·메마른 평원","거대 나무망치":"메마른 지방·메마른 평원 (낮)","거대 쥐":"메마른 지방·황무지의 동굴","긴목 족제비":"메마른 지방·바싹 황야 (낮)","줄무늬 캣":"메마른 지방·황무지의 동굴","퍼 래트":"수풀림 지방·비원의 대나무 숲","훌쩍 코볼트":"메마른 지방·메마른 평원; 눅눅 습지 (풀숲 한정)","모몬자":"메마른 지방·바싹 황야","멍멍덕":"메마른 지방·메마른 평원","예티":"서릿벌 지방·깡깡 빙하; 칼바람 설원","솔저 블루":"서릿벌 지방·재앙의 탑 1~3층","키스마":"거대수 지방·주렁주렁 대지; 파인 팰리스 상층","타이거맨":"수풀림 지방·비원의 대나무 숲 (낮)","둥둥 너구리":"수풀림 지방·시덴 다랑논","꿈으롱":"수풀림 지방·기계 장치 저택","격투 팬서":"수풀림 지방·기계 장치 정원","그리즐리":"메마른 지방·메마른 평원 (강적)","돈브레로":"거대수 지방·녹황색 평원; 넥타리아 호수 (낮)","고양이 마도사":"거대수 지방·풍작의 신전","브라우니":"서릿벌 지방·폭설산 (낮)","성난 채피":"서릿벌 지방·재앙의 탑 3층","가고일":"서릿벌 지방·깡깡 빙하; 칼바람 설원","켄타라우스":"거대수 지방·비탄의 둥지 5~11층","유니콘":"거대수 지방·주렁주렁 대지 (밤)","밤의 제왕":"거대수 지방·녹황색 평원; 넥타리아 호수; 주렁주렁 대지 (밤)","암 라이언":"거대수 지방·주렁주렁 대지","대장 나무망치":"수풀림 지방·기계 장치 정원 (강적)","기간트 몽키":"서릿벌 지방·폭설산 (강적)","빅 모몬자":"서릿벌 지방·칼바람 설원 (강적)","섀도 팬서":"거대수 지방·넥타리아 호수 (밤)","파옴":"거대수 지방·주렁주렁 대지 (강적)","모히칸트":"거대수 지방·풍작의 신전","연옥 천마":"거대수 지방·비탄의 둥지 14·15층","왕눈알":"수풀림 지방·비원의 대나무 숲","그렘린":"거대수 지방·녹황색 평원; 넥타리아 호수","데블 파인":"거대수 지방·파인 팰리스","드라키":"메마른 지방·바싹 황야 (밤)","메다":"메마른 지방·황무지의 동굴","모몬":"메마른 지방·메마른 평원 (밤)","립스":"메마른 지방·침묵의 사당 지하 1층","릴리펏":"수풀림 지방·시덴 다랑논","임프":"메마른 지방·눅눅 습지; 침묵의 사당 지하 1층","어둠 하피":"거대수 지방·풍작의 신전 지하 1층","시 메다":"통나무 지방·침몰선","디저트 데몬":"거대수 지방·녹황색 평원; 넥타리아 호수; 주렁주렁 대지","머맨":"통나무 지방·남국 해안; 소용돌이 해저","마법사":"수풀림 지방·기계 장치 정원; 기계 장치 저택 1층","랜드 세일러":"통나무 지방·남국 해안 (밤)","청죽 동자":"수풀림 지방·비원의 대나무 숲; 시덴 다랑논; 기계 장치 정원","오거":"서릿벌 지방·폭설산","귀면 도사":"수풀림 지방·비원의 대나무 숲 (죽순 한정); 시덴 다랑논·기계 장치 정원 (지장보살 한정)","데몬 레슬러":"거대수 지방·파인 팰리스 상층","사일레스":"거대수 지방·녹황색 평원 (호박 한정); 넥타리아 호수 (수박 한정); 주렁주렁 대지 (사과 한정)","실버 데블":"거대수 지방·비탄의 둥지 5~15층","뽀뽀빠":"거대수 지방·주렁주렁 대지 (낮)","보스 트롤":"수풀림 지방·비원의 대나무 숲 (강적)","메살라":"거대수 지방·비탄의 둥지 10~12층","갑옷의 기사":"서릿벌 지방·깡깡 빙하 (얼음덩어리 한정); 폭설산 (눈사람 한정)","앵클 혼":"서릿벌 지방·재앙의 탑 3층","세르게이나스":"거대수 지방·비탄의 둥지 15층","메가톤 케일":"거대수 지방·녹황색 평원 (강적)","애니멀 좀비":"수풀림 지방·시덴 다랑논","해골":"메마른 지방·황무지의 동굴","그루터기 요괴":"메마른 지방·눅눅 습지 (밤)","고스트":"메마른 지방·바싹 황야 (밤)","스키퍼":"메마른 지방·바싹 황야","메라 고스트":"수풀림 지방·비원의 대나무 숲; 시덴 다랑논; 기계 장치 정원","요괴 불가사리":"통나무 지방·남국 해안 (밤)","썩은 시체":"거대수 지방·풍작의 신전 지하 1층","섀도":"통나무 지방·남국 해안; 소용돌이 해저 (통 한정)","스컬 라이더":"수풀림 지방·기계 장치 정원; 기계 장치 저택","부양수":"거대수 지방·녹황색 평원; 넥타리아 호수 (밤)","머드 핸드":"메마른 지방·침묵의 사당 지하 1층","시체 쏨뱅이":"통나무 지방·소용돌이 해저","미역 왕자":"통나무 지방·소용돌이 해저 (밤)","도깨비불":"수풀림 지방·비원의 대나무 숲 (밤)","사령 기사":"서릿벌 지방·재앙의 탑 1~3층","인면수":"메마른 지방·눅눅 습지 (강적)","스컬 서펀트":"수풀림 지방·기계 장치 저택","데스 스파크":"서릿벌 지방·폭설산 (밤)","망령 검사":"거대수 지방·비탄의 둥지 2~12층","이블 스피리츠":"수풀림 지방·기계 장치 정원","킬러 스토커":"수풀림 지방·기계 장치 저택","나이트 워커":"서릿벌 지방·깡깡 빙하; 칼바람 설원 (밤)","뼈 리더":"거대수 지방·비탄의 둥지 2~12층","폼폼밤":"서릿벌 지방·깡깡 빙하 (얼음덩어리 한정); 폭설산 (눈사람 한정)","사탄 헬름":"거대수 지방·녹황색 평원 (호박 한정); 넥타리아 호수 (수박 한정); 주렁주렁 대지 (사과 한정)","소이 솔저":"거대수 지방·넥타리아 호수","해골 해파리":"거대수 지방·비탄의 둥지 6~14층","사신 귀족":"거대수 지방·비탄의 둥지 11~15층","꼭두각시 에그":"수풀림 지방·기계 장치 저택","기즈모":"메마른 지방·눅눅 습지","죽창병":"수풀림 지방·비원의 대나무 숲; 시덴 다랑논; 기계 장치 정원","가시돌이":"메마른 지방·바싹 황야","진흙주륵":"메마른 지방·바싹 황야","진흙 인형":"메마른 지방·눅눅 습지","꼬마 랜턴":"메마른 지방·침묵의 사당 지하 1층","악마의 항아리":"수풀림 지방·기계 장치 저택; 거대수 지방·풍작의 신전","사나운 수호견":"수풀림 지방·비원의 대나무 숲","드럼 고트":"수풀림 지방·기계 장치 저택 지하 1층","찰칵 새":"거대수 지방·풍작의 신전 2층","진흙탕이":"통나무 지방·소용돌이 해저 (밤)","식인 사브르":"통나무 지방·침몰선","식인 상자":"통나무 지방·침몰선 외 여러 곳 (보물상자)","미스터리 돌":"수풀림 지방·비원의 대나무 숲 (죽순 한정); 시덴 다랑논·기계 장치 정원 (지장보살 한정)","메탈 헌터":"서릿벌 지방·폭설산","케미컬 젤리":"거대수 지방·파인 팰리스 하층","실드 오거":"거대수 지방·비탄의 둥지 2~12층","등롱병":"수풀림 지방·기계 장치 정원","폭탄 바위":"서릿벌 지방·깡깡 빙하 (얼음덩어리 한정); 폭설산 (눈사람 한정)","프로스트 기즈모":"서릿벌 지방·깡깡 빙하; 칼바람 설원 (낮)","움직이는 석상":"거대수 지방·풍작의 신전","시 골렘":"통나무 지방·소용돌이 해저 (강적)","데블 스노":"서릿벌 지방·깡깡 빙하; 칼바람 설원","빙하 마신":"서릿벌 지방·깡깡 빙하; 칼바람 설원 (밤)","복주머니":"서릿벌 지방·폭설산; 거대수 지방·주렁주렁 대지","블리자드":"서릿벌 지방·폭설산","강철 마인":"거대수 지방·비탄의 둥지 6~12층","항아리 괴물":"서릿벌 지방·재앙의 탑 1·2층; 거대수 지방·풍작의 신전","블리자드맨":"서릿벌 지방·재앙의 탑 1~3층","미믹":"서릿벌 지방·폭설산 외 여러 곳 (보물상자)"};
 SKILLS.forEach(s=>{const x=SX[s.n];if(x){s.h=x.h;s.m=x.m;s.c=x.h.length}else{s.h=[];s.m=""}});
@@ -297,7 +332,7 @@ function renderSkills(){
   document.getElementById("list").innerHTML=arr.map(([k,h])=>`<button class="row srow" data-skill="${esc(k.n)}"><span class="kt ${k.t}">${KLAB[k.t]}</span><span class="nm">${esc(k.n)}${h?`<span class="hit">→ ${esc(h)}</span>`:""}</span><span class="cnt">${k.c?k.c+"마리":"배합"}</span></button>`).join("")||`<div class="empty">찾는 스킬이 없어요</div>`;
 }
 function openSkill(name,hl){
-  curS=name;
+  curS=name;curC=false;
   const k=SBY[name];const mon=BY[name];const url="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/talents/"+k.s;
   const how=k.t==="진화"?"원래 스킬 포인트를 꽉 채우고 배합하면 진화해서 생겨요.":k.t==="조합"?"필요한 스킬 2개를 꽉 채우고 배합하면 생겨요.":k.t==="SP"?"조건 스킬들을 꽉 채우고 배합하면 생기는 강화 스킬이에요.":"";
   panel.innerHTML=`<div class="ph"><span class="kt ${k.t}">${KLAB[k.t]}</span><h2>${esc(k.n)}</h2><button class="x" title="닫기">×</button></div>
@@ -310,7 +345,97 @@ function openSkill(name,hl){
   </div>`;
   ov.classList.add("show");ov.scrollTop=0;
 }
-kchips();chips();render();
+
+// ===== v2 features =====
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||"null")??d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let favs=new Set(ld("dqm4fav",[])),cart=ld("dqm4cart",[]),recent=ld("dqm4recent",[]),have=new Set(ld("dqm4have",[]));
+let pref=Object.assign({dark:false,zoom:1,sort:"rank"},ld("dqm4pref",{}));
+let sortMode=pref.sort,fFav=false,curC=false;
+const savePref=()=>sv("dqm4pref",pref);
+const BASEURL="https://dqm4.github.io/DQM4/";
+// theme / zoom
+function applyPref(){document.documentElement.classList.toggle("dark",!!pref.dark);document.body.style.zoom=pref.zoom;
+  const b=document.getElementById("bDark");if(b)b.textContent=pref.dark?"☀️":"🌙";
+  const c=document.getElementById("bCart");if(c){c.querySelector(".bd").textContent=cart.length;c.querySelector(".bd").style.display=cart.length?"":"none"}}
+const ZS=[0.9,1,1.12,1.25,1.4];
+document.getElementById("hTools").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="bDark")pref.dark=!pref.dark;
+  else if(b.id==="bSm"){const i=ZS.indexOf(pref.zoom);pref.zoom=ZS[Math.max(0,(i<0?1:i)-1)]}
+  else if(b.id==="bLg"){const i=ZS.indexOf(pref.zoom);pref.zoom=ZS[Math.min(ZS.length-1,(i<0?1:i)+1)]}
+  else if(b.id==="bCart"){savePref();return openCart()}
+  savePref();applyPref()};
+// sort
+const sortSel=document.getElementById("sortSel");sortSel.value=sortMode;
+sortSel.onchange=()=>{sortMode=sortSel.value;pref.sort=sortMode;savePref();render()};
+// recent
+function rec(){const r=document.getElementById("recent");
+  r.style.display=(tab==="m"&&recent.length)?"":"none";
+  r.innerHTML=`<span class="lb">🕘 최근</span>`+recent.map(n=>`<span class="chip" data-rn="${esc(n)}">${esc(n)}</span>`).join("")+`<span class="chip" data-rc="1" style="color:var(--sub)">지우기</span>`}
+document.getElementById("recent").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;
+  if(c.dataset.rc){recent=[];sv("dqm4recent",recent);return rec()}if(c.dataset.rn)open(c.dataset.rn)};
+function pushRecent(n){recent=[n,...recent.filter(x=>x!==n)].slice(0,10);sv("dqm4recent",recent);rec()}
+// fav chip
+(function(){const rc=document.getElementById("rankChips");const old=rc.onclick;
+  rc.onclick=e=>{const c=e.target.closest(".chip");if(c&&c.dataset.h){fFav=!fFav;chips();render();return}old(e)}})();
+// cart
+function expand(name,n,out,path){
+  const m=BY[name];if(!m)return;
+  if(path.length>14||path.includes(name))return;
+  if(made.has(name)&&path.length>0){out.owned[name]=(out.owned[name]||0)+n;return}
+  const r=m.rs.find(x=>x.t==="S")||m.rs.find(x=>x.t==="Q");
+  if(r){r.p.forEach(p=>expand(p,n,out,[...path,name]));return}
+  const nr=m.rs.find(x=>x.t==="N");
+  if(nr){const k=`${nr.f.join(" × ")} (부모 중 하나 ${m.r}랭크)`;const key=name;out.rule[key]={t:k,n:((out.rule[key]||{n:0}).n)+n};return}
+  out.base[name]=(out.base[name]||0)+n}
+function openCart(){
+  cur=null;curS=null;curC=true;
+  const out={base:{},owned:{},rule:{}};
+  cart.forEach(n=>{const m=BY[n];if(!m)return;
+    const r=m.rs.find(x=>x.t==="S")||m.rs.find(x=>x.t==="Q");
+    if(r)r.p.forEach(p=>expand(p,1,out,[n]));
+    else{const nr=m.rs.find(x=>x.t==="N");
+      if(nr)out.rule[n]={t:`${nr.f.join(" × ")} (부모 중 하나 ${m.r}랭크)`,n:1};else out.base[n]=(out.base[n]||0)+1}});
+  const bk=Object.entries(out.base).sort((a,b)=>b[1]-a[1]);
+  panel.innerHTML=`<div class="ph"><h2>🛒 장바구니</h2><button class="x" title="닫기">×</button></div><div class="pb">
+   <div class="cbox"><h3>만들 몬스터 (${cart.length})</h3>${cart.length?cart.map(n=>{const m=BY[n];return`<div class="ci">${rk(m.r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><span class="sub">${made.has(n)?"✔ 만듦":""}</span><button class="del" data-cdel="${esc(n)}">✕</button></div>`}).join(""):'<div class="sub">몬스터 창에서 <b>🛒 장바구니 담기</b>를 눌러보세요.</div>'}${cart.length?'<div style="margin-top:8px"><button class="btn" id="cartClr">전부 비우기</button></div>':""}</div>
+   ${cart.length?`<div class="cbox"><h3>필요한 기본 재료 (스카우트로 구하는 몬스터)</h3>${bk.length?bk.map(([n,c])=>`<div class="ci">${rk(BY[n].r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><span class="qty">×${c}</span>${SCOUT[n]?`<span class="sub">📍 ${esc(SCOUT[n])}</span>`:""}</div>`).join(""):'<div class="sub">없어요</div>'}</div>
+   ${Object.keys(out.rule).length?`<div class="cbox"><h3>계통 배합으로 만드는 재료 (아무 몬스터)</h3>${Object.entries(out.rule).map(([n,o])=>`<div class="ci">${rk(BY[n].r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><span class="qty">×${o.n}</span><span class="sub">${esc(o.t)}</span></div>`).join("")}</div>`:""}
+   ${Object.keys(out.owned).length?`<div class="cbox"><h3>이미 만들어서 뺀 것 ✔</h3>${Object.entries(out.owned).map(([n,c])=>`<div class="ci">${rk(BY[n].r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><span class="qty">×${c}</span></div>`).join("")}</div>`:""}
+   <div class="sub" style="font-size:12px">※ 각 몬스터의 첫 번째 배합법 기준으로 맨 아래까지 풀어서 합친 거예요. 다른 배합법은 몬스터 창에서 확인하세요.</div>`:""}</div>`;
+  ov.classList.add("show");ov.scrollTop=0}
+// find tab
+function renderFind(){
+  const s=q.value.replace(/\s/g,"");const isCho=s&&[...s].every(c=>CHO.includes(c));
+  let h=`<div class="cbox" style="grid-column:1/-1"><h3>🔍 내가 가진 몬스터 (${have.size}마리) — 이걸로 만들 수 있는 몬스터를 찾아요</h3>
+   <div class="hv">${[...have].map(n=>`<span class="chip" data-unhave="${esc(n)}">${esc(n)} ✕</span>`).join("")||'<span class="sub">위 검색창에 이름을 치고 눌러서 추가하세요.</span>'}</div>
+   <button class="btn" id="haveMade">✔ 만든 몬스터 전부 가져오기</button> <button class="btn" id="haveClr">비우기</button></div>`;
+  let list=[];
+  if(s){list=DATA.filter(m=>isCho?m._c.includes(s):m._k.includes(s)).slice(0,24);
+    h+=`<div class="fsec" style="grid-column:1/-1">검색 결과 — 눌러서 추가/빼기</div>`+list.map(m=>`<button class="row" data-have="${esc(m.n)}">${rk(m.r)}<span class="nm">${esc(m.n)}</span>${have.has(m.n)?'<span class="hrt">✔</span>':""}${fm(m.f)}</button>`).join("")}
+  if(have.size){const now=[],one=[];
+    DATA.forEach(m=>{let best=null;m.rs.forEach(r=>{if(r.t!=="S"&&r.t!=="Q")return;const miss=r.p.filter(p=>!have.has(p));
+      if(!miss.length)best={k:0};else if(miss.length===1&&r.p.some(p=>have.has(p))&&(!best||best.k>0))best={k:1,miss:miss[0]}});
+      if(best)(best.k===0?now:one).push([m,best.miss])});
+    const sr=(a,b)=>RANKS.indexOf(a[0].r)-RANKS.indexOf(b[0].r)||a[0].n.localeCompare(b[0].n,"ko");now.sort(sr);one.sort(sr);
+    h+=`<div class="fsec" style="grid-column:1/-1">✅ 바로 만들 수 있어요 (${now.length})</div>`+(now.map(([m])=>`<button class="row" data-n="${esc(m.n)}">${rk(m.r)}<span class="nm">${esc(m.n)}</span>${fm(m.f)}</button>`).join("")||'<div class="empty" style="grid-column:1/-1">아직 없어요</div>');
+    h+=`<div class="fsec" style="grid-column:1/-1">➕ 한 마리만 더 있으면 (${one.length})</div>`+one.slice(0,80).map(([m,x])=>`<button class="row" data-n="${esc(m.n)}">${rk(m.r)}<span class="nm">${esc(m.n)}</span><span class="no">+ ${esc(x)}</span></button>`).join("")}
+  document.getElementById("count").textContent=have.size?`가진 ${have.size}마리`:"가진 몬스터를 추가해보세요";
+  document.getElementById("list").innerHTML=h}
+(function(){const L=document.getElementById("list");const old=L.onclick;
+  L.onclick=e=>{if(tab==="f"){const t=e.target;
+      const a=t.closest("[data-have]");if(a){const n=a.dataset.have;have.has(n)?have.delete(n):have.add(n);sv("dqm4have",[...have]);return renderFind()}
+      const u=t.closest("[data-unhave]");if(u){have.delete(u.dataset.unhave);sv("dqm4have",[...have]);return renderFind()}
+      if(t.closest("#haveMade")){made.forEach(n=>have.add(n));sv("dqm4have",[...have]);return renderFind()}
+      if(t.closest("#haveClr")){have.clear();sv("dqm4have",[]);return renderFind()}}
+    old(e)}})();
+// share + hash
+function shareLink(n){return BASEURL+"#m="+encodeURIComponent(n)}
+function openFromHash(){const h=decodeURIComponent(location.hash||"");let m=h.match(/^#m=(.+)$/);
+  if(m&&BY[m[1]])return open(m[1]);m=h.match(/^#n=(\d+)$/);if(m){const n=Object.keys(NUM).find(k=>NUM[k]===+m[1]);if(n)open(n)}}
+// header add-on rendering
+
+kchips();chips();applyPref();rec();render();openFromHash();window.addEventListener("hashchange",openFromHash);
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 
 /* ===== 게임식 배합도 뷰어 ===== */
