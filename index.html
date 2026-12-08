@@ -667,7 +667,7 @@ document.querySelector("#bk summary").onclick=e=>{e.preventDefault();document.ge
   for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+M)*S,(r+M)*S,S,S);
   bkBox.style.display="";say(`QR을 만들었어요! (보유 ${made.size} · 즐겨찾기 ${favs.size})`,1)};
  try{const m=location.hash.match(/^#r=([A-Za-z0-9_-]+)/);if(m){history.replaceState(null,"",location.pathname+location.search);const o=decQ(m[1]);
-  if(confirm(`QR에 담긴 기록을 불러올까요?\n(보유 ${ok(o.made).length} · 즐겨찾기 ${ok(o.fav).length})\n지금 이 기기의 기록은 덮어써져요.`)){const a=ok(o.made),b=ok(o.fav),c=ok(o.have);made=new Set(a);favs=new Set(b);have=new Set(c);saveMade();sv("dqm4fav",[...favs]);sv("dqm4have",[...have]);render();document.getElementById("bk").style.display="";document.getElementById("bk").open=true;say(`불러왔어요! 보유 ${made.size} · 즐겨찾기 ${favs.size}`,1)}}}catch(e){}
+  {const a=ok(o.made),b=ok(o.fav),c=ok(o.have);snap={m:[...made],f:[...favs],h:[...have]};made=new Set(a);favs=new Set(b);have=new Set(c);saveMade();sv("dqm4fav",[...favs]);sv("dqm4have",[...have]);render();document.getElementById("bk").style.display="";document.getElementById("bk").open=true;document.getElementById("bkUndo").style.display="";say(`동기화 완료! 보유 ${made.size} · 즐겨찾기 ${favs.size} (잘못됐다면 취소 버튼)`,1)}}}catch(e){}
  document.getElementById("bkImp").onclick=()=>{if(!tx.value.trim())return say("먼저 위 칸에 코드를 붙여넣어 주세요",0);imp()};
  document.getElementById("bkUndo").onclick=()=>{if(!snap)return;made=new Set(snap.m);favs=new Set(snap.f);have=new Set(snap.h);snap=null;saveMade();sv("dqm4fav",[...favs]);sv("dqm4have",[...have]);render();document.getElementById("bkUndo").style.display="none";say(`되돌렸어요 (보유 ${made.size})`,1)};
 })();
