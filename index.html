@@ -170,7 +170,7 @@ main{padding:12px 14px 60px}
 </head>
 <body>
 <header><div class="wrap">
-  <h1>🐉 드래곤 퀘스트 몬스터즈 4 배합표 <small id="total"></small><span class="htools" id="hTools"><button id="bSm" title="글자 작게">A−</button><button id="bLg" title="글자 크게">A+</button><button id="bDark" title="다크 모드">🌙</button></span></h1>
+  <h1>🐉 드래곤 퀘스트 몬스터즈 4 배합표 <small id="total"></small><span class="htools" id="hTools"><button id="bBk" title="기록 백업·복원">💾</button><button id="bSm" title="글자 작게">A−</button><button id="bLg" title="글자 크게">A+</button><button id="bDark" title="다크 모드">🌙</button></span></h1>
 <div class="tabs"><button class="tab on" data-tab="m">🐉 몬스터</button><button class="tab" data-tab="s">📘 스킬</button><button class="tab" data-tab="f">🔍 재료찾기</button><button class="tab" data-tab="c">📍 스카우트</button><button class="tab" data-tab="r">🏆 랭킹</button></div>
   <div class="search"><input id="q" type="search" placeholder="이름·초성·도감번호 (예: 헬크, ㅎㅋㄹ, 128)" autocomplete="off"></div>
   <div class="chips" id="recent" style="display:none"></div>
@@ -180,7 +180,7 @@ main{padding:12px 14px 60px}
   <div class="chips" id="xChips" style="display:none"></div>
 </div></header>
 <main><div class="wrap">
-  <details class="how" id="bk" style="margin:0 2px 8px"><summary>💾 내 기록 백업 · 복원 (폰↔PC 옮기기)</summary>
+  <details class="how" id="bk" open style="margin:0 2px 8px;display:none"><summary>💾 내 기록 백업 · 복원 (폰↔PC 옮기기) ✕</summary>
    <div style="margin:6px 0">체크한 몬스터·즐겨찾기·재료찾기 목록을 <b>코드</b>로 복사해뒀다가 다른 기기에 붙여넣으면 그대로 옮겨져요.</div>
    <textarea id="bkTx" rows="3" style="width:100%;box-sizing:border-box;font-size:12px;border:1.5px solid var(--line);border-radius:8px;padding:6px;background:var(--w);color:inherit" placeholder="여기에 코드를 붙여넣고 '불러오기'를 눌러요"></textarea>
    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="bkOut">📋 내 코드 복사</button><button class="btn" id="bkIn">📥 불러오기 (합치기)</button><button class="btn" id="bkRep">♻️ 불러오기 (덮어쓰기)</button></div>
@@ -629,6 +629,8 @@ function openViewer(name){
     vState.open.delete(k);vState.closed.add(k);vwRender()});
 })();
 
+document.getElementById("bBk").onclick=()=>{const b=document.getElementById("bk");const on=b.style.display==="none";b.style.display=on?"":"none";b.open=true;if(on)scrollTo(0,0)};
+document.querySelector("#bk summary").onclick=e=>{e.preventDefault();document.getElementById("bk").style.display="none"};
 (function(){const tx=document.getElementById("bkTx"),msg=document.getElementById("bkMsg");
  const say=(t,ok)=>{msg.textContent=t;msg.style.color=ok?"#2f5d3a":"#b3541e"};
  const enc=o=>"DQM4:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
