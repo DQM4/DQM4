@@ -184,7 +184,7 @@ main{padding:12px 14px 60px}
   <details class="how" id="bk" open style="margin:0 2px 8px;display:none"><summary>💾 내 기록 백업 · 복원 (폰↔PC 옮기기) ✕</summary>
    <div style="margin:6px 0">체크한 몬스터·즐겨찾기·재료찾기 목록을 <b>코드</b>로 복사해뒀다가 다른 기기에 붙여넣으면 그대로 옮겨져요.</div>
    <textarea id="bkTx" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;box-sizing:border-box;font-size:12px;border:1.5px solid var(--line);border-radius:8px;padding:6px;background:var(--w);color:inherit" placeholder="여기에 코드를 붙여넣고 '불러오기'를 눌러요"></textarea>
-   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="bkOut">📋 내 코드 복사</button><button class="btn" id="bkLink">🔗 링크 복사</button><button class="btn" id="bkIn">📥 불러오기 (합치기)</button><button class="btn" id="bkRep">♻️ 불러오기 (덮어쓰기)</button></div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="bkPaste" style="background:#2f5d3a;color:#fff">⚡ 붙여넣고 바로 불러오기</button><button class="btn" id="bkOut">📋 내 코드 복사</button><button class="btn" id="bkLink">🔗 링크 복사</button><button class="btn" id="bkIn">📥 합치기 (추천)</button><button class="btn" id="bkRep">♻️ 덮어쓰기</button></div>
    <div id="bkMsg" style="margin-top:6px;font-weight:700"></div></details>
   <details class="prog" id="prog"></details>
   <div class="countbar"><span class="count" id="count"></span><select id="sortSel"><option value="rank">등급순</option><option value="no">도감번호순</option><option value="name">이름순</option><option value="atk">⚔️ 공격력 높은순</option><option value="def">🛡️ 수비력 높은순</option><option value="agi">💨 민첩함 높은순</option><option value="wis">🧠 총명함 높은순</option><option value="hp">❤️ HP 높은순</option><option value="mp">💧 MP 높은순</option></select></div>
@@ -658,6 +658,9 @@ document.querySelector("#bk summary").onclick=e=>{e.preventDefault();document.ge
  document.getElementById("bkLink").onclick=()=>{const u="https://dqm4.github.io/DQM4/#r="+enc({made:[...made],fav:[...favs],have:[...have]}).slice(6);tx.value=u;
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>say("링크를 복사했어요! 폰에서 이 링크를 열면 자동으로 불러와요 (보유 "+made.size+")",1),()=>{tx.select();say("링크를 칸에 띄웠어요. 길게 눌러 복사해주세요",1)})};
  try{const m=location.hash.match(/^#r=([A-Za-z0-9_-]+)/);if(m){tx.value="DQM4C:"+m[1];document.getElementById("bk").style.display="";document.getElementById("bk").open=true;imp(false);history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
+ document.getElementById("bkPaste").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){return say("클립보드를 읽을 수 없어요 😢 아래 칸에 직접 붙여넣고 '합치기'를 눌러주세요",0)}
+  if(!t||!/dqm4|^[A-Za-z0-9_-]{200,}$/i.test(t.replace(/\s/g,"")))return say("클립보드에 백업 코드가 없어요. 노트북에서 코드나 링크를 먼저 복사해서 보내고, 폰에서 그 글을 길게 눌러 복사해주세요",0);
+  const m=t.match(/#r=([A-Za-z0-9_-]+)/);tx.value=m?"DQM4C:"+m[1]:t;imp(false)};
  document.getElementById("bkIn").onclick=()=>imp(false);
  document.getElementById("bkRep").onclick=()=>{if(confirm("지금 기록을 지우고 코드 내용으로 바꿀까요?"))imp(true)};
 })();
