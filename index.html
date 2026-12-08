@@ -166,7 +166,7 @@ main{padding:12px 14px 60px}
 </head>
 <body>
 <header><div class="wrap">
-  <h1>🐉 드래곤 퀘스트 몬스터즈 4 배합표 <small id="total"></small><span class="htools" id="hTools"><button id="bCart" title="배합 계획표">📋<span class="bd"></span></button><button id="bSm" title="글자 작게">A−</button><button id="bLg" title="글자 크게">A+</button><button id="bDark" title="다크 모드">🌙</button></span></h1>
+  <h1>🐉 드래곤 퀘스트 몬스터즈 4 배합표 <small id="total"></small><span class="htools" id="hTools"><button id="bSm" title="글자 작게">A−</button><button id="bLg" title="글자 크게">A+</button><button id="bDark" title="다크 모드">🌙</button></span></h1>
 <div class="tabs"><button class="tab on" data-tab="m">🐉 몬스터</button><button class="tab" data-tab="s">📘 스킬</button><button class="tab" data-tab="f">🔍 재료로 찾기</button></div>
   <div class="search"><input id="q" type="search" placeholder="이름·초성·도감번호 (예: 헬크, ㅎㅋㄹ, 128)" autocomplete="off"></div>
   <div class="chips" id="recent" style="display:none"></div>
@@ -180,7 +180,7 @@ main{padding:12px 14px 60px}
   <div class="foot">
     · <b>계통×계통</b> 배합은 "두 부모 중 하나가 그 랭크"일 때 나오는 일반 배합이에요. 예) 마왕의 사자 = 좀비계 × 악마계 (부모 중 하나 B랭크) → 호러 페이스(좀비 B) × 머맨(악마).<br>
     · <b>4체 배합</b>은 조부모 4마리가 맞으면 부모는 아무거나 OK.<br>
-    · 📋 배합 계획표·♥ 즐겨찾기·가진 몬스터도 이 브라우저에만 저장돼요.<br>
+    · ♥ 즐겨찾기·가진 몬스터도 이 브라우저에만 저장돼요.<br>
     · ✔ 만듦 표시는 이 브라우저에만 저장돼요.<br>
     · 데이터 출처: <a href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters" target="_blank" rel="noopener">GameWith 드퀘몬4 한국어 위키</a> (2026-12 기준, 몬스터 580마리 · 스킬 318개 · 스카우트 장소 포함)
   </div>
@@ -272,7 +272,7 @@ function open(name,auto){
   const uses=[...(USES[name]||[])].map(n=>BY[n]).sort((a,b)=>RANKS.indexOf(a.r)-RANKS.indexOf(b.r));
   panel.innerHTML=`<div class="ph">${rk(m.r)}<h2>${esc(m.n)}</h2><span class="no" style="color:#e9dfc4">No.${pad(NUM[m.n])}</span>${fm(m.f)}<button class="x" title="닫기">×</button></div>
   <div class="pb">
-   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn ${favs.has(name)?"on":""}" id="fav">${favs.has(name)?"♥ 즐겨찾기 해제":"♡ 즐겨찾기"}</button><button class="btn ${cart.includes(name)?"on":""}" id="cartAdd">${cart.includes(name)?"📋 계획에 담김 (빼기)":"📋 계획에 담기"}</button><button class="btn" id="shr">🔗 링크 복사</button><button class="btn" id="vwOpen" style="background:#2f5d3a;color:#fff;border-color:#2f5d3a">🗺️ 게임식 배합도</button><button class="btn" id="all">🗺️ 맨 아래까지 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a></div>
+   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn ${favs.has(name)?"on":""}" id="fav">${favs.has(name)?"♥ 즐겨찾기 해제":"♡ 즐겨찾기"}</button><button class="btn" id="shr">🔗 링크 복사</button><button class="btn" id="vwOpen" style="background:#2f5d3a;color:#fff;border-color:#2f5d3a">🗺️ 게임식 배합도</button><button class="btn" id="all">🗺️ 맨 아래까지 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a></div>
    <div class="cols"><div class="colL">
    <div class="sec">배합 방법</div>
    <div class="treewrap"><ul class="tree"><li><div class="node root"><b>${esc(m.n)}</b>${fm(m.f)}${rk(m.r)}</div>
