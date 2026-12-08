@@ -213,6 +213,8 @@ let made=new Set();try{made=new Set(JSON.parse(localStorage.getItem("dqm4made")|
 function saveMade(){try{localStorage.setItem("dqm4made",JSON.stringify([...made]))}catch(e){}}
 // choseong
 const CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
+const CJ={"ㄳ":"ㄱㅅ","ㄵ":"ㄴㅈ","ㄶ":"ㄴㅎ","ㄺ":"ㄹㄱ","ㄻ":"ㄹㅁ","ㄼ":"ㄹㅂ","ㄽ":"ㄹㅅ","ㄾ":"ㄹㅌ","ㄿ":"ㄹㅍ","ㅀ":"ㄹㅎ","ㅄ":"ㅂㅅ"};
+const qv=()=>q.value.replace(/\s/g,"").replace(/[ㄳㄵㄶㄺㄻㄼㄽㄾㄿㅀㅄ]/g,c=>CJ[c]);
 function cho(s){let o="";for(const c of s){const k=c.charCodeAt(0)-0xAC00;o+=(k>=0&&k<11172)?CHO[Math.floor(k/588)]:c}return o}
 DATA.forEach(m=>{m._k=m.n.replace(/\s/g,"");m._c=cho(m._k)});
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -234,7 +236,7 @@ const pad=n=>String(n).padStart(3,"0");
 function render(){
   if(tab==="s")return renderSkills();
   if(tab==="f")return renderFind();
-  const s=q.value.replace(/\s/g,"");const isCho=s&&[...s].every(c=>CHO.includes(c));const nq=/^(no\.?|#)?\d+$/i.test(s)?parseInt(s.replace(/\D/g,""),10):null;
+  const s=qv();const isCho=s&&[...s].every(c=>CHO.includes(c));const nq=/^(no\.?|#)?\d+$/i.test(s)?parseInt(s.replace(/\D/g,""),10):null;
   let arr=DATA.filter(m=>(!fFam||m.f===fFam)&&(!fRank||m.r===fRank)&&(!fTodo||!made.has(m.n))&&(!fFav||favs.has(m.n))&&(!s||(nq!==null?NUM[m.n]===nq:(isCho?m._c.includes(s):m._k.includes(s)))));
   const sk={hp:0,mp:1,atk:2,def:3,agi:4,wis:5}[sortMode];
   arr.sort(sk!==undefined?(a,b)=>((STAT[b.n]&&STAT[b.n][sk])??-1)-((STAT[a.n]&&STAT[a.n][sk])??-1)||a.n.localeCompare(b.n,"ko"):sortMode==="no"?(a,b)=>NUM[a.n]-NUM[b.n]:sortMode==="name"?(a,b)=>a.n.localeCompare(b.n,"ko"):(a,b)=>RANKS.indexOf(a.r)-RANKS.indexOf(b.r)||a.n.localeCompare(b.n,"ko"));
@@ -349,7 +351,7 @@ function recShort(m){const r=m.rs.find(x=>x.t==="S")||m.rs.find(x=>x.t==="Q")||m
   if(r.t==="S")return`특수 배합: ${r.p.join(" × ")}`;if(r.t==="Q")return`4체 배합: (${r.p[0]} × ${r.p[1]}) × (${r.p[2]} × ${r.p[3]})`;
   if(r.t==="N")return`계통 배합: ${r.f.join(" × ")} (부모 중 하나 ${m.r}랭크)`;return r.x}
 function renderSkills(){
-  const s=q.value.replace(/\s/g,"");const isCho=s&&[...s].every(c=>CHO.includes(c));
+  const s=qv();const isCho=s&&[...s].every(c=>CHO.includes(c));
   const arr=[];
   SKILLS.forEach(k=>{if(fKind&&k.t!==fKind)return;if(!s){arr.push([k,null]);return}
     if(isCho?k._c.includes(s):k._k.includes(s)){arr.push([k,null]);return}
@@ -442,7 +444,7 @@ function openCart(){
   ov.classList.add("show");ov.scrollTop=0}
 // find tab
 function renderFind(){
-  const s=q.value.replace(/\s/g,"");const isCho=s&&[...s].every(c=>CHO.includes(c));
+  const s=qv();const isCho=s&&[...s].every(c=>CHO.includes(c));
   let h=`<div class="cbox" style="grid-column:1/-1"><h3>🔍 내가 가진 몬스터 (${have.size}마리) — 이걸로 만들 수 있는 몬스터를 찾아요</h3>
    <div class="hv">${[...have].map(n=>`<span class="chip" data-unhave="${esc(n)}">${esc(n)} ✕</span>`).join("")||'<span class="sub">위 검색창에 이름을 치고 눌러서 추가하세요.</span>'}</div>
    <button class="btn" id="haveMade">✔ 만든 몬스터 전부 가져오기</button> <button class="btn" id="haveClr">비우기</button></div>`;
