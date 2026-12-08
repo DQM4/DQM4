@@ -30,6 +30,7 @@ html.dark .vw-top,html.dark .vw-bar{background:var(--card)}
 .htools{margin-left:auto;display:flex;gap:5px;align-items:center}
 .htools button{border:1.5px solid var(--line);background:var(--w);color:var(--ink);border-radius:9px;padding:3px 8px;font-size:14px;cursor:pointer;font-weight:700;position:relative}
 .htools .bd{position:absolute;top:-7px;right:-6px;background:#d2453b;color:#fff;border-radius:999px;font-size:10px;min-width:16px;height:16px;line-height:16px;text-align:center;padding:0 3px}
+.prog{background:var(--w);border:1.5px solid #e6dcc4;border-radius:12px;padding:8px 12px;margin:0 2px 8px}.prog summary{cursor:pointer;font-weight:800;font-size:14px;list-style:none}.prog .pb2{height:9px;background:#eee3c8;border-radius:5px;overflow:hidden;margin:6px 0}.prog .pb2 u{display:block;height:100%;background:#2f5d3a}.prog .pr{display:flex;align-items:center;gap:6px;font-size:12.5px;margin:3px 0}.prog .pr span{width:74px;flex:none;font-weight:700}.prog .pr i{flex:1;height:6px;background:#eee3c8;border-radius:3px;overflow:hidden}.prog .pr u{display:block;height:100%;background:#4d8a4a}.prog .pr b{width:84px;text-align:right}.prog h4{margin:8px 0 2px;font-size:12px;color:var(--wood)}
 .countbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}.countbar .count{margin:0}
 #sortSel{border:1.5px solid var(--line);background:var(--w);color:var(--ink);border-radius:8px;padding:3px 6px;font-size:13px}
 .row .hrt{color:#e0457b;font-size:13px;margin-left:2px}
@@ -177,6 +178,7 @@ main{padding:12px 14px 60px}
   <div class="chips" id="kindChips" style="display:none"></div>
 </div></header>
 <main><div class="wrap">
+  <details class="prog" id="prog"></details>
   <div class="countbar"><span class="count" id="count"></span><select id="sortSel"><option value="rank">등급순</option><option value="no">도감번호순</option><option value="name">이름순</option><option value="atk">⚔️ 공격력 높은순</option><option value="def">🛡️ 수비력 높은순</option><option value="agi">💨 민첩함 높은순</option><option value="wis">🧠 총명함 높은순</option><option value="hp">❤️ HP 높은순</option><option value="mp">💧 MP 높은순</option></select></div>
   <div class="list" id="list"></div>
   <div class="foot">
@@ -237,6 +239,10 @@ function render(){
   const sk={hp:0,mp:1,atk:2,def:3,agi:4,wis:5}[sortMode];
   arr.sort(sk!==undefined?(a,b)=>((STAT[b.n]&&STAT[b.n][sk])??-1)-((STAT[a.n]&&STAT[a.n][sk])??-1)||a.n.localeCompare(b.n,"ko"):sortMode==="no"?(a,b)=>NUM[a.n]-NUM[b.n]:sortMode==="name"?(a,b)=>a.n.localeCompare(b.n,"ko"):(a,b)=>RANKS.indexOf(a.r)-RANKS.indexOf(b.r)||a.n.localeCompare(b.n,"ko"));
   document.getElementById("count").textContent=`${arr.length}마리`;
+  (function(){const pg=document.getElementById("prog"),op=pg.open;const T=DATA.length,D=DATA.filter(m=>made.has(m.n)).length;
+   const grp=(key,vals)=>vals.map(v=>{const a=DATA.filter(m=>m[key]===v),d=a.filter(m=>made.has(m.n)).length;return a.length?`<div class="pr"><span>${esc(v)}</span><i><u style="width:${d/a.length*100}%"></u></i><b>${d}/${a.length} (${Math.round(d/a.length*100)}%)</b></div>`:""}).join("");
+   const fams=[...new Set(DATA.map(m=>m.f))];
+   pg.innerHTML=`<summary>📖 도감 달성률 ${D} / ${T}마리 (${(D/T*100).toFixed(1)}%) <small style="font-weight:400;color:#8a7a60">▾ 자세히</small><div class="pb2"><u style="width:${D/T*100}%"></u></div></summary><h4>계통별</h4>${grp("f",fams)}<h4>랭크별</h4>${grp("r",RANKS)}`;pg.open=op})();
   document.getElementById("list").innerHTML=arr.map(m=>`<button class="row ${made.has(m.n)?"made":""}" data-n="${esc(m.n)}">${rk(m.r)}<span class="nm">${esc(m.n)}</span><span class="no">${sk!==undefined?`${SL[sk]} ${STAT[m.n]&&STAT[m.n][sk]!=null?STAT[m.n][sk]:"-"}`:`No.${pad(NUM[m.n])}`}</span>${favs.has(m.n)?'<span class="hrt">♥</span>':""}${fm(m.f)}</button>`).join("")||`<div class="empty">찾는 몬스터가 없어요</div>`;
 }
 document.getElementById("list").onclick=e=>{const r=e.target.closest(".row");if(!r)return;if(r.dataset.skill){const h=r.querySelector(".hit");return openSkill(r.dataset.skill,h?h.textContent.slice(2):null)}open(r.dataset.n)};
