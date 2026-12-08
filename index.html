@@ -385,7 +385,7 @@ function expand(name,n,out,path){
   if(made.has(name)&&path.length>0){out.owned[name]=(out.owned[name]||0)+n;return}
   const r=m.rs.find(x=>x.t==="S")||m.rs.find(x=>x.t==="Q");
   if(r){r.p.forEach(p=>expand(p,n,out,[...path,name]));return}
-  const nr=m.rs.find(x=>x.t==="N");
+  const nr=SCOUT[name]?null:m.rs.find(x=>x.t==="N");
   if(nr){const k=`${nr.f.map(f=>f+" 아무").join(" + ")} (둘 중 하나는 ${m.r}랭크)`;const key=name;out.rule[key]={t:k,n:((out.rule[key]||{n:0}).n)+n};return}
   out.base[name]=(out.base[name]||0)+n}
 function openCart(){
@@ -394,13 +394,13 @@ function openCart(){
   cart.forEach(n=>{const m=BY[n];if(!m)return;
     const r=m.rs.find(x=>x.t==="S")||m.rs.find(x=>x.t==="Q");
     if(r)r.p.forEach(p=>expand(p,1,out,[n]));
-    else{const nr=m.rs.find(x=>x.t==="N");
+    else{const nr=SCOUT[n]?null:m.rs.find(x=>x.t==="N");
       if(nr)out.rule[n]={t:`${nr.f.map(f=>f+" 아무").join(" + ")} (둘 중 하나는 ${m.r}랭크)`,n:1};else out.base[n]=(out.base[n]||0)+1}});
   const bk=Object.entries(out.base).sort((a,b)=>b[1]-a[1]);
   panel.innerHTML=`<div class="ph"><h2>🛒 장바구니</h2><button class="x" title="닫기">×</button></div><div class="pb">
    <div class="cbox"><h3>만들 몬스터 (${cart.length})</h3>${cart.length?cart.map(n=>{const m=BY[n];return`<div class="ci">${rk(m.r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><span class="sub">${made.has(n)?"✔ 만듦":""}</span><button class="del" data-cdel="${esc(n)}">✕</button></div>`}).join(""):'<div class="sub">몬스터 창에서 <b>🛒 장바구니 담기</b>를 눌러보세요.</div>'}${cart.length?'<div style="margin-top:8px"><button class="btn" id="cartClr">전부 비우기</button></div>':""}</div>
    ${cart.length?`<div class="cbox"><h3>필요한 기본 재료 (스카우트로 구하는 몬스터)</h3>${bk.length?bk.map(([n,c])=>`<div class="ci">${rk(BY[n].r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><span class="qty">×${c}</span>${SCOUT[n]?`<span class="sub">📍 ${esc(SCOUT[n])}</span>`:""}</div>`).join(""):'<div class="sub">없어요</div>'}</div>
-   ${Object.keys(out.rule).length?`<div class="cbox"><h3>직접 배합해서 만들어야 하는 재료</h3><div class="sub" style="padding:0 0 6px">스카우트로 못 구하고, <b>아무 몬스터 두 마리</b>를 배합해서 만드는 재료예요. (몬스터 이름을 누르면 자세한 방법이 나와요)</div>${Object.entries(out.rule).sort((a,b)=>b[1].n-a[1].n).map(([n,o])=>`<div class="ci">${rk(BY[n].r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><span class="qty">×${o.n}</span><span class="sub">👉 ${esc(o.t)}</span></div>`).join("")}</div>`:""}
+   ${Object.keys(out.rule).length?`<div class="cbox"><h3>배합으로 만드는 재료 (스카우트 장소 정보 없음)</h3><div class="sub" style="padding:0 0 6px">위키에 스카우트 장소가 안 나온 몬스터예요. <b>아무 몬스터 두 마리</b>를 배합해서 만들 수 있어요. (스카우트가 되는 몬스터면 그냥 구해도 돼요)</div>${Object.entries(out.rule).sort((a,b)=>b[1].n-a[1].n).map(([n,o])=>`<div class="ci">${rk(BY[n].r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><span class="qty">×${o.n}</span><span class="sub">👉 ${esc(o.t)}</span></div>`).join("")}</div>`:""}
    ${Object.keys(out.owned).length?`<div class="cbox"><h3>이미 만들어서 뺀 것 ✔</h3>${Object.entries(out.owned).map(([n,c])=>`<div class="ci">${rk(BY[n].r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><span class="qty">×${c}</span></div>`).join("")}</div>`:""}
    <div class="sub" style="font-size:12px">※ 각 몬스터의 첫 번째 배합법 기준으로 맨 아래까지 풀어서 합친 거예요. 다른 배합법은 몬스터 창에서 확인하세요.</div>`:""}</div>`;
   ov.classList.add("show");ov.scrollTop=0}
