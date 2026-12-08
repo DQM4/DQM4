@@ -16,6 +16,7 @@
 }
 *{box-sizing:border-box}
 /* --- v2 features --- */
+.btn.sm{padding:1px 7px;font-size:11px}
 .ck{width:22px;height:22px;border:2px solid var(--wood);background:var(--w);border-radius:6px;cursor:pointer;color:#fff;font-size:14px;line-height:1;padding:0;flex:none}.ck.on{background:var(--accent);border-color:var(--accent)}
 .stp{flex:none;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--wood);font-size:11px;font-weight:800;text-align:center;line-height:20px}
 .bar{height:8px;background:var(--soft);border-radius:6px;overflow:hidden;margin:2px 0 8px}.bar i{display:block;height:100%;background:var(--accent)}
@@ -293,8 +294,9 @@ panel.onclick=e=>{
   if(t.id==="cartAdd"){const i=cart.indexOf(cur);i>=0?cart.splice(i,1):cart.push(cur);sv("dqm4cart",cart);applyPref();return open(cur)}
   if(t.id==="shr"){const u=shareLink(cur);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{t.textContent="✅ 복사됐어요"},()=>{prompt("이 주소를 복사하세요",u)});return}
   const cd=t.closest("[data-cdel]");if(cd){cart=cart.filter(x=>x!==cd.dataset.cdel);sv("dqm4cart",cart);applyPref();return openCart()}
+  const pe=t.closest("[data-pexp]");if(pe){const n=pe.dataset.pexp;planExp.has(n)?planExp.delete(n):planExp.add(n);return openCart()}
   const ck=t.closest("[data-cmk]");if(ck){const n=ck.dataset.cmk;made.has(n)?made.delete(n):made.add(n);saveMade();render();return openCart()}
-  if(t.id==="cartClr"){cart=[];sv("dqm4cart",cart);applyPref();return openCart()}
+  if(t.id==="cartClr"){cart=[];planExp.clear();sv("dqm4cart",cart);applyPref();return openCart()}
   if(t.id==="all")return openViewer(cur);
   if(t.id==="vwOpen")return openViewer(cur);
   const sk=t.closest("[data-skill]");if(sk){pushBack();return openSkill(sk.dataset.skill)}
@@ -384,6 +386,7 @@ function pushRecent(n){recent=[n,...recent.filter(x=>x!==n)].slice(0,10);sv("dqm
 (function(){const rc=document.getElementById("rankChips");const old=rc.onclick;
   rc.onclick=e=>{const c=e.target.closest(".chip");if(c&&c.dataset.h){fFav=!fFav;chips();render();return}old(e)}})();
 // cart
+let planExp=new Set();
 function planOf(){
   const steps=new Map(),done={};
   const add=(n,k,x)=>{const o=steps.get(n);if(o)o.c++;else steps.set(n,{c:1,k,x})};
@@ -391,10 +394,9 @@ function planOf(){
     const m=BY[name];if(!m||path.includes(name)||path.length>14)return;
     if(made.has(name)&&!top){done[name]=(done[name]||0)+1;return}
     const r=m.rs.find(x=>x.t==="S")||m.rs.find(x=>x.t==="Q");
-    if(r){r.p.forEach(p=>visit(p,[...path,name],false));add(name,"make",r);return}
-    const nr=SCOUT[name]?null:m.rs.find(x=>x.t==="N");
-    if(nr){add(name,"rule",nr);return}
-    add(name,"scout",null)}
+    if(r&&(top||planExp.has(name))){r.p.forEach(p=>visit(p,[...path,name],false));add(name,"make",r);return}
+    if(top){const nr=m.rs.find(x=>x.t==="N");if(nr){add(name,"rule",nr);return}}
+    add(name,"leaf",null)}
   cart.forEach(n=>visit(n,[],true));
   return{steps,done}}
 function stepText(m,k,x){
@@ -404,16 +406,20 @@ function openCart(){
   cur=null;curS=null;curC=true;
   const {steps,done}=planOf();
   const all=[...steps].map(([n,o])=>({n,...o}));
-  const scout=all.filter(x=>x.k==="scout"),mk=all.filter(x=>x.k!=="scout");
+  const leaf=all.filter(x=>x.k==="leaf"),mk=all.filter(x=>x.k!=="leaf");
   const tot=cart.length,fin=cart.filter(n=>made.has(n)).length;
-  const row=(x,i)=>{const m=BY[x.n];const ck=made.has(x.n);
-    return`<div class="ci"><button class="ck ${ck?"on":""}" data-cmk="${esc(x.n)}">${ck?"✔":""}</button>${i!=null?`<span class="stp">${i}</span>`:""}${rk(m.r)}<span class="nm" data-open="${esc(x.n)}">${esc(x.n)}</span>${x.c>1?`<span class="qty">×${x.c}</span>`:""}<span class="sub">${x.k==="scout"?(SCOUT[x.n]?"📍 "+esc(SCOUT[x.n]):"📍 스카우트 (장소 정보 없음)"):"🧪 "+esc(stepText(m,x.k,x.x))}</span></div>`};
+  const ck=x=>`<button class="ck ${made.has(x.n)?"on":""}" data-cmk="${esc(x.n)}">${made.has(x.n)?"✔":""}</button>`;
+  const leafRow=x=>{const m=BY[x.n];const r=m.rs.find(y=>y.t==="S")||m.rs.find(y=>y.t==="Q");const nr=m.rs.find(y=>y.t==="N");
+    const how=[SCOUT[x.n]?"📍 "+esc(SCOUT[x.n]):"",r?"🧪 "+esc(stepText(m,"make",r)):(nr&&!SCOUT[x.n]?"🧪 "+esc(stepText(m,"rule",nr)):"")].filter(Boolean).join("<br>")||"📍 스카우트 (장소 정보 없음)";
+    return`<div class="ci">${ck(x)}${rk(m.r)}<span class="nm" data-open="${esc(x.n)}">${esc(x.n)}</span>${x.c>1?`<span class="qty">×${x.c}</span>`:""}${r?`<button class="btn sm" data-pexp="${esc(x.n)}">▼ 재료로 풀기</button>`:""}<span class="sub">${how}</span></div>`};
+  const mkRow=(x,i)=>{const m=BY[x.n];const top=cart.includes(x.n);
+    return`<div class="ci">${ck(x)}<span class="stp">${i}</span>${rk(m.r)}<span class="nm" data-open="${esc(x.n)}">${esc(x.n)}</span>${x.c>1?`<span class="qty">×${x.c}</span>`:""}${top?"":`<button class="btn sm" data-pexp="${esc(x.n)}">▲ 접기</button>`}<span class="sub">🧪 ${esc(stepText(m,x.k,x.x))}</span></div>`};
   panel.innerHTML=`<div class="ph"><h2>📋 배합 계획표</h2><button class="x" title="닫기">×</button></div><div class="pb">
-   <div class="cbox"><h3>목표 몬스터 (${fin}/${tot} 완료)</h3>${tot?`<div class="bar"><i style="width:${Math.round(fin/tot*100)}%"></i></div>`:""}${cart.length?cart.map(n=>{const m=BY[n];return`<div class="ci"><button class="ck ${made.has(n)?"on":""}" data-cmk="${esc(n)}">${made.has(n)?"✔":""}</button>${rk(m.r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><button class="del" data-cdel="${esc(n)}">✕</button></div>`}).join(""):'<div class="sub">몬스터 창에서 <b>📋 계획에 담기</b>를 누르면, 만드는 순서를 단계별로 정리해줘요.</div>'}${cart.length?'<div style="margin-top:8px"><button class="btn" id="cartClr">전부 비우기</button></div>':""}</div>
-   ${tot?`${scout.length?`<div class="cbox"><h3>① 먼저 잡을 몬스터 (스카우트)</h3>${scout.map(x=>row(x,null)).join("")}</div>`:""}
-   <div class="cbox"><h3>② 이 순서대로 배합하세요</h3>${mk.length?mk.map((x,i)=>row(x,i+1)).join(""):'<div class="sub">배합할 게 없어요 🎉</div>'}</div>
+   <div class="cbox"><h3>목표 몬스터 (${fin}/${tot} 완료)</h3>${tot?`<div class="bar"><i style="width:${Math.round(fin/tot*100)}%"></i></div>`:""}${cart.length?cart.map(n=>{const m=BY[n];return`<div class="ci">${ck({n})}${rk(m.r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><button class="del" data-cdel="${esc(n)}">✕</button></div>`}).join(""):'<div class="sub">몬스터 창에서 <b>📋 계획에 담기</b>를 누르면, 부모 재료를 정리해줘요.</div>'}${cart.length?'<div style="margin-top:8px"><button class="btn" id="cartClr">전부 비우기</button></div>':""}</div>
+   ${tot?`<div class="cbox"><h3>① 준비할 재료 (바로 아래 부모)</h3><div class="sub" style="padding:0 0 6px">스카우트로 구하거나, 같은 몬스터를 이미 가지고 있으면 돼요. 직접 배합해야 하면 <b>▼ 재료로 풀기</b>를 눌러보세요.</div>${leaf.length?leaf.map(leafRow).join(""):'<div class="sub">없어요 🎉</div>'}</div>
+   <div class="cbox"><h3>② 배합 순서</h3>${mk.length?mk.map((x,i)=>mkRow(x,i+1)).join(""):'<div class="sub">배합할 게 없어요 🎉</div>'}</div>
    ${Object.keys(done).length?`<div class="cbox"><h3>이미 만들어서 건너뛴 것 ✔</h3><div class="hv">${Object.entries(done).map(([n,c])=>`<span class="chip" data-open="${esc(n)}">${esc(n)}${c>1?" ×"+c:""}</span>`).join("")}</div></div>`:""}
-   <div class="sub" style="font-size:12px">※ 각 몬스터의 첫 번째 배합법 기준이에요. 칸을 눌러 ✔ 하면 "만들었어요"로 저장되고, 그 아래 재료는 자동으로 빠져요. 이름을 누르면 상세가 열려요.</div>`:""}</div>`;
+   <div class="sub" style="font-size:12px">※ 각 몬스터의 첫 번째 배합법 기준이에요. ✔ 하면 "만들었어요"로 저장되고 그 아래 재료는 빠져요. 상위 등급 몬스터를 스카우트하거나 이미 있는 걸 쓰면 더 빨라요.</div>`:""}</div>`;
   ov.classList.add("show");ov.scrollTop=0}
 // find tab
 function renderFind(){
