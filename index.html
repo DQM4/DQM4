@@ -654,8 +654,8 @@ document.querySelector("#bk summary").onclick=e=>{e.preventDefault();document.ge
   r.forEach((x,i)=>{if(i<9){const b=document.createElement("span");b.className="kbn";b.textContent=i+1;x.insertBefore(b,x.firstChild)}});
   if(r[kb]){r[kb].classList.add("kb")}};
  new MutationObserver(()=>{kb=0;mark()}).observe(L,{childList:true});
- const pick=i=>{const r=rows()[i];if(r){const o=r.querySelector(".ow");if(o)o.click()}};
- q.addEventListener("keydown",e=>{if(tab==="s"||tab==="f"||!q.value)return;
+ const pick=i=>{const r=rows()[i];if(r){const o=r.querySelector(".ow");if(o){o.click();q.blur();q.value="";q.focus();setTimeout(()=>{if(q.value&&q.value.length<=1&&CHO.includes(q.value)&&Date.now()-tk<150){q.value="";render()}},0)}}};let tk=0;
+ q.addEventListener("keydown",e=>{if(tab==="s"||tab==="f"||!q.value)return;tk=Date.now();
   if(e.altKey&&/^Digit[1-9]$/.test(e.code)){e.preventDefault();return pick(+e.code.slice(5)-1)}
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const n=rows().length;if(!n)return;kb=(kb+(e.key==="ArrowDown"?1:n-1))%n;mark();rows()[kb].scrollIntoView({block:"nearest"});return}
   if(e.key==="Enter"&&!e.isComposing){e.preventDefault();pick(kb)}});
