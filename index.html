@@ -272,7 +272,7 @@ function open(name,auto){
   const uses=[...(USES[name]||[])].map(n=>BY[n]).sort((a,b)=>RANKS.indexOf(a.r)-RANKS.indexOf(b.r));
   panel.innerHTML=`<div class="ph">${rk(m.r)}<h2>${esc(m.n)}</h2><span class="no" style="color:#e9dfc4">No.${pad(NUM[m.n])}</span>${fm(m.f)}<button class="x" title="닫기">×</button></div>
   <div class="pb">
-   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn ${favs.has(name)?"on":""}" id="fav">${favs.has(name)?"♥ 즐겨찾기 해제":"♡ 즐겨찾기"}</button><button class="btn" id="shr">🔗 링크 복사</button><button class="btn" id="vwOpen" style="background:#2f5d3a;color:#fff;border-color:#2f5d3a">🗺️ 게임식 배합도</button><button class="btn" id="all">🗺️ 맨 아래까지 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a></div>
+   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn ${favs.has(name)?"on":""}" id="fav">${favs.has(name)?"♥ 즐겨찾기 해제":"♡ 즐겨찾기"}</button><button class="btn" id="shr">🔗 링크 복사</button><button class="btn" id="vwOpen" style="background:#2f5d3a;color:#fff;border-color:#2f5d3a">🗺️ 배합표</button><button class="btn" id="all">🗺️ 맨 아래까지 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a></div>
    <div class="cols"><div class="colL">
    <div class="sec">배합 방법</div>
    <div class="treewrap"><ul class="tree"><li><div class="node root"><b>${esc(m.n)}</b>${fm(m.f)}${rk(m.r)}</div>
@@ -455,7 +455,7 @@ function openFromHash(){const h=decodeURIComponent(location.hash||"");let m=h.ma
 kchips();chips();applyPref();rec();render();openFromHash();window.addEventListener("hashchange",openFromHash);
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 
-/* ===== 게임식 배합도 뷰어 ===== */
+/* ===== 배합표 뷰어 ===== */
 const VW={UW:215,RH:100,BUDGET:2500};
 let vState=null;
 (function(){
