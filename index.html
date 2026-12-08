@@ -280,7 +280,7 @@ function render(){
    pg.innerHTML=`<summary>📖 도감 달성률 ${D} / ${T}마리 (${(D/T*100).toFixed(1)}%) <small style="font-weight:400;color:#8a7a60">▾ 자세히</small><div class="pb2"><u style="width:${D/T*100}%"></u></div></summary><h4>계통별</h4>${grp("f",fams)}<h4>랭크별</h4>${grp("r",RANKS)}`;pg.open=op})();
   document.getElementById("list").innerHTML=arr.map(m=>`<button class="row ${made.has(m.n)?"made":""}" data-n="${esc(m.n)}"><span class="ow" data-ow="${esc(m.n)}" title="보유 체크">${made.has(m.n)?"✔":""}</span>${rk(m.r)}<span class="nm">${esc(m.n)}</span><span class="no">${sk!==undefined?`${SL[sk]} ${STAT[m.n]&&STAT[m.n][sk]!=null?STAT[m.n][sk]:"-"}`:`No.${pad(NUM[m.n])}`}</span>${favs.has(m.n)?'<span class="hrt">♥</span>':""}${fm(m.f)}</button>`).join("")||`<div class="empty">찾는 몬스터가 없어요</div>`;
 }
-document.getElementById("list").onclick=e=>{const ow=e.target.closest("[data-ow]");if(ow){const n=ow.dataset.ow;made.has(n)?made.delete(n):made.add(n);saveMade();const y=scrollY;render();scrollTo(0,y);return}const r=e.target.closest(".row");if(!r)return;if(r.dataset.skill){const h=r.querySelector(".hit");return openSkill(r.dataset.skill,h?h.textContent.slice(2):null)}open(r.dataset.n)};
+document.getElementById("list").onclick=e=>{const ow=e.target.closest("[data-ow]");if(ow){const n=ow.dataset.ow;made.has(n)?made.delete(n):made.add(n);saveMade();const had=!!q.value,y=scrollY;if(had)q.value="";render();if(had){q.focus();scrollTo(0,0)}else scrollTo(0,y);return}const r=e.target.closest(".row");if(!r)return;if(r.dataset.skill){const h=r.querySelector(".hit");return openSkill(r.dataset.skill,h?h.textContent.slice(2):null)}open(r.dataset.n)};
 
 // ---- detail / tree
 const ov=document.getElementById("ov"),panel=document.getElementById("panel");
