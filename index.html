@@ -658,11 +658,11 @@ document.querySelector("#bk summary").onclick=e=>{e.preventDefault();document.ge
  document.getElementById("bkLink").onclick=()=>{const u="https://dqm4.github.io/DQM4/#r="+enc({made:[...made],fav:[...favs],have:[...have]}).slice(6);tx.value=u;
   (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>say("링크를 복사했어요! 폰에서 이 링크를 열면 자동으로 불러와요 (보유 "+made.size+")",1),()=>{tx.select();say("링크를 칸에 띄웠어요. 길게 눌러 복사해주세요",1)})};
  try{const m=location.hash.match(/^#r=([A-Za-z0-9_-]+)/);if(m){tx.value="DQM4C:"+m[1];document.getElementById("bk").style.display="";document.getElementById("bk").open=true;imp();history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
- document.getElementById("bkPaste").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){return say("클립보드를 읽을 수 없어요 😢 아래 칸에 코드를 직접 붙여넣으면 자동으로 불러와요",0)}
+ document.getElementById("bkPaste").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){if(/dqm4|^[A-Za-z0-9_-]{200,}$/i.test(tx.value.replace(/\s/g,"")))return imp();return say("클립보드를 읽을 수 없어요 😢 아래 칸에 코드를 직접 붙여넣으면 자동으로 불러와요",0)}
   if(!t||!/dqm4|^[A-Za-z0-9_-]{200,}$/i.test(t.replace(/\s/g,"")))return say("클립보드에 백업 코드가 없어요. 노트북에서 코드나 링크를 먼저 복사해서 보내고, 폰에서 그 글을 길게 눌러 복사해주세요",0);
   const m=t.match(/#r=([A-Za-z0-9_-]+)/);tx.value=m?"DQM4C:"+m[1]:t;imp()};
  
- tx.addEventListener("paste",()=>setTimeout(()=>{if(/dqm4|^[A-Za-z0-9_-]{200,}$/i.test(tx.value.replace(/\s/g,"")))imp()},50));
+ {let last="";const go=()=>{const v=tx.value.replace(/\s/g,"");if(v!==last&&v.length>=250&&/dqm4|^[A-Za-z0-9_-]{200,}$/i.test(v)){last=v;imp()}};["paste","input","change"].forEach(ev=>tx.addEventListener(ev,()=>setTimeout(go,80)))}
  document.getElementById("bkUndo").onclick=()=>{if(!snap)return;made=new Set(snap.m);favs=new Set(snap.f);have=new Set(snap.h);snap=null;saveMade();sv("dqm4fav",[...favs]);sv("dqm4have",[...have]);render();document.getElementById("bkUndo").style.display="none";say(`되돌렸어요 (보유 ${made.size})`,1)};
 })();
 
