@@ -16,6 +16,10 @@
 }
 *{box-sizing:border-box}
 /* --- v2 features --- */
+.ck{width:22px;height:22px;border:2px solid var(--wood);background:var(--w);border-radius:6px;cursor:pointer;color:#fff;font-size:14px;line-height:1;padding:0;flex:none}.ck.on{background:var(--accent);border-color:var(--accent)}
+.stp{flex:none;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--wood);font-size:11px;font-weight:800;text-align:center;line-height:20px}
+.bar{height:8px;background:var(--soft);border-radius:6px;overflow:hidden;margin:2px 0 8px}.bar i{display:block;height:100%;background:var(--accent)}
+
 :root{--w:#fff;--soft:#f3ead4;--hbg:rgba(251,245,230,.96)}
 html.dark{--bg:#17140e;--card:#221e15;--ink:#f1e8d3;--sub:#a99c80;--line:#40382a;--wood:#c9a76a;--accent:#3f7d4d;--w:#2a2519;--soft:#332d1f;--hbg:rgba(23,20,14,.96)}
 html.dark body{background-image:radial-gradient(#241f15 1px,transparent 1px)}
@@ -161,7 +165,7 @@ main{padding:12px 14px 60px}
 </head>
 <body>
 <header><div class="wrap">
-  <h1>🐉 드래곤 퀘스트 몬스터즈 4 배합표 <small id="total"></small><span class="htools" id="hTools"><button id="bCart" title="장바구니">🛒<span class="bd"></span></button><button id="bSm" title="글자 작게">A−</button><button id="bLg" title="글자 크게">A+</button><button id="bDark" title="다크 모드">🌙</button></span></h1>
+  <h1>🐉 드래곤 퀘스트 몬스터즈 4 배합표 <small id="total"></small><span class="htools" id="hTools"><button id="bCart" title="배합 계획표">📋<span class="bd"></span></button><button id="bSm" title="글자 작게">A−</button><button id="bLg" title="글자 크게">A+</button><button id="bDark" title="다크 모드">🌙</button></span></h1>
 <div class="tabs"><button class="tab on" data-tab="m">🐉 몬스터</button><button class="tab" data-tab="s">📘 스킬</button><button class="tab" data-tab="f">🔍 재료로 찾기</button></div>
   <div class="search"><input id="q" type="search" placeholder="이름·초성·도감번호 (예: 헬크, ㅎㅋㄹ, 128)" autocomplete="off"></div>
   <div class="chips" id="recent" style="display:none"></div>
@@ -175,7 +179,7 @@ main{padding:12px 14px 60px}
   <div class="foot">
     · <b>계통×계통</b> 배합은 "두 부모 중 하나가 그 랭크"일 때 나오는 일반 배합이에요. 예) 마왕의 사자 = 좀비계 × 악마계 (부모 중 하나 B랭크) → 호러 페이스(좀비 B) × 머맨(악마).<br>
     · <b>4체 배합</b>은 조부모 4마리가 맞으면 부모는 아무거나 OK.<br>
-    · 🛒 장바구니·♥ 즐겨찾기·가진 몬스터도 이 브라우저에만 저장돼요.<br>
+    · 📋 배합 계획표·♥ 즐겨찾기·가진 몬스터도 이 브라우저에만 저장돼요.<br>
     · ✔ 만듦 표시는 이 브라우저에만 저장돼요.<br>
     · 데이터 출처: <a href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters" target="_blank" rel="noopener">GameWith 드퀘몬4 한국어 위키</a> (2026-12 기준, 몬스터 580마리 · 스킬 318개 · 스카우트 장소 포함)
   </div>
@@ -267,7 +271,7 @@ function open(name,auto){
   const uses=[...(USES[name]||[])].map(n=>BY[n]).sort((a,b)=>RANKS.indexOf(a.r)-RANKS.indexOf(b.r));
   panel.innerHTML=`<div class="ph">${rk(m.r)}<h2>${esc(m.n)}</h2><span class="no" style="color:#e9dfc4">No.${pad(NUM[m.n])}</span>${fm(m.f)}<button class="x" title="닫기">×</button></div>
   <div class="pb">
-   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn ${favs.has(name)?"on":""}" id="fav">${favs.has(name)?"♥ 즐겨찾기 해제":"♡ 즐겨찾기"}</button><button class="btn ${cart.includes(name)?"on":""}" id="cartAdd">${cart.includes(name)?"🛒 담김 (빼기)":"🛒 장바구니 담기"}</button><button class="btn" id="shr">🔗 링크 복사</button><button class="btn" id="vwOpen" style="background:#2f5d3a;color:#fff;border-color:#2f5d3a">🗺️ 게임식 배합도</button><button class="btn" id="all">🗺️ 맨 아래까지 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a></div>
+   <div class="tools"><button class="btn ${made.has(name)?"on":""}" id="mk">${made.has(name)?"✔ 만들었어요":"만들었으면 체크"}</button><button class="btn ${favs.has(name)?"on":""}" id="fav">${favs.has(name)?"♥ 즐겨찾기 해제":"♡ 즐겨찾기"}</button><button class="btn ${cart.includes(name)?"on":""}" id="cartAdd">${cart.includes(name)?"📋 계획에 담김 (빼기)":"📋 계획에 담기"}</button><button class="btn" id="shr">🔗 링크 복사</button><button class="btn" id="vwOpen" style="background:#2f5d3a;color:#fff;border-color:#2f5d3a">🗺️ 게임식 배합도</button><button class="btn" id="all">🗺️ 맨 아래까지 전부 펼치기</button><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="https://gamewith.ai/dragon-quest-monsters-the-withered-world/ko/monsters/${SLUG[m.n]}">📷 사진·공략 보기</a></div>
    <div class="cols"><div class="colL">
    <div class="sec">배합 방법</div>
    <div class="treewrap"><ul class="tree"><li><div class="node root"><b>${esc(m.n)}</b>${fm(m.f)}${rk(m.r)}</div>
@@ -289,6 +293,7 @@ panel.onclick=e=>{
   if(t.id==="cartAdd"){const i=cart.indexOf(cur);i>=0?cart.splice(i,1):cart.push(cur);sv("dqm4cart",cart);applyPref();return open(cur)}
   if(t.id==="shr"){const u=shareLink(cur);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{t.textContent="✅ 복사됐어요"},()=>{prompt("이 주소를 복사하세요",u)});return}
   const cd=t.closest("[data-cdel]");if(cd){cart=cart.filter(x=>x!==cd.dataset.cdel);sv("dqm4cart",cart);applyPref();return openCart()}
+  const ck=t.closest("[data-cmk]");if(ck){const n=ck.dataset.cmk;made.has(n)?made.delete(n):made.add(n);saveMade();render();return openCart()}
   if(t.id==="cartClr"){cart=[];sv("dqm4cart",cart);applyPref();return openCart()}
   if(t.id==="all")return openViewer(cur);
   if(t.id==="vwOpen")return openViewer(cur);
@@ -379,30 +384,36 @@ function pushRecent(n){recent=[n,...recent.filter(x=>x!==n)].slice(0,10);sv("dqm
 (function(){const rc=document.getElementById("rankChips");const old=rc.onclick;
   rc.onclick=e=>{const c=e.target.closest(".chip");if(c&&c.dataset.h){fFav=!fFav;chips();render();return}old(e)}})();
 // cart
-function expand(name,n,out,path){
-  const m=BY[name];if(!m)return;
-  if(path.length>14||path.includes(name))return;
-  if(made.has(name)&&path.length>0){out.owned[name]=(out.owned[name]||0)+n;return}
-  const r=m.rs.find(x=>x.t==="S")||m.rs.find(x=>x.t==="Q");
-  if(r){r.p.forEach(p=>expand(p,n,out,[...path,name]));return}
-  const nr=SCOUT[name]?null:m.rs.find(x=>x.t==="N");
-  if(nr){const k=`${nr.f.map(f=>f+" 아무").join(" + ")} (둘 중 하나는 ${m.r}랭크)`;const key=name;out.rule[key]={t:k,n:((out.rule[key]||{n:0}).n)+n};return}
-  out.base[name]=(out.base[name]||0)+n}
+function planOf(){
+  const steps=new Map(),done={};
+  const add=(n,k,x)=>{const o=steps.get(n);if(o)o.c++;else steps.set(n,{c:1,k,x})};
+  function visit(name,path,top){
+    const m=BY[name];if(!m||path.includes(name)||path.length>14)return;
+    if(made.has(name)&&!top){done[name]=(done[name]||0)+1;return}
+    const r=m.rs.find(x=>x.t==="S")||m.rs.find(x=>x.t==="Q");
+    if(r){r.p.forEach(p=>visit(p,[...path,name],false));add(name,"make",r);return}
+    const nr=SCOUT[name]?null:m.rs.find(x=>x.t==="N");
+    if(nr){add(name,"rule",nr);return}
+    add(name,"scout",null)}
+  cart.forEach(n=>visit(n,[],true));
+  return{steps,done}}
+function stepText(m,k,x){
+  if(k==="make")return x.t==="S"?x.p.join(" + "):`(${x.p[0]} + ${x.p[1]}) + (${x.p[2]} + ${x.p[3]})`;
+  if(k==="rule")return`${x.f.map(f=>f+" 아무").join(" + ")} (둘 중 하나는 ${m.r}랭크)`;return""}
 function openCart(){
   cur=null;curS=null;curC=true;
-  const out={base:{},owned:{},rule:{}};
-  cart.forEach(n=>{const m=BY[n];if(!m)return;
-    const r=m.rs.find(x=>x.t==="S")||m.rs.find(x=>x.t==="Q");
-    if(r)r.p.forEach(p=>expand(p,1,out,[n]));
-    else{const nr=SCOUT[n]?null:m.rs.find(x=>x.t==="N");
-      if(nr)out.rule[n]={t:`${nr.f.map(f=>f+" 아무").join(" + ")} (둘 중 하나는 ${m.r}랭크)`,n:1};else out.base[n]=(out.base[n]||0)+1}});
-  const bk=Object.entries(out.base).sort((a,b)=>b[1]-a[1]);
-  panel.innerHTML=`<div class="ph"><h2>🛒 장바구니</h2><button class="x" title="닫기">×</button></div><div class="pb">
-   <div class="cbox"><h3>만들 몬스터 (${cart.length})</h3>${cart.length?cart.map(n=>{const m=BY[n];return`<div class="ci">${rk(m.r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><span class="sub">${made.has(n)?"✔ 만듦":""}</span><button class="del" data-cdel="${esc(n)}">✕</button></div>`}).join(""):'<div class="sub">몬스터 창에서 <b>🛒 장바구니 담기</b>를 눌러보세요.</div>'}${cart.length?'<div style="margin-top:8px"><button class="btn" id="cartClr">전부 비우기</button></div>':""}</div>
-   ${cart.length?`<div class="cbox"><h3>필요한 기본 재료 (스카우트로 구하는 몬스터)</h3>${bk.length?bk.map(([n,c])=>`<div class="ci">${rk(BY[n].r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><span class="qty">×${c}</span>${SCOUT[n]?`<span class="sub">📍 ${esc(SCOUT[n])}</span>`:""}</div>`).join(""):'<div class="sub">없어요</div>'}</div>
-   ${Object.keys(out.rule).length?`<div class="cbox"><h3>배합으로 만드는 재료 (스카우트 장소 정보 없음)</h3><div class="sub" style="padding:0 0 6px">위키에 스카우트 장소가 안 나온 몬스터예요. <b>아무 몬스터 두 마리</b>를 배합해서 만들 수 있어요. (스카우트가 되는 몬스터면 그냥 구해도 돼요)</div>${Object.entries(out.rule).sort((a,b)=>b[1].n-a[1].n).map(([n,o])=>`<div class="ci">${rk(BY[n].r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><span class="qty">×${o.n}</span><span class="sub">👉 ${esc(o.t)}</span></div>`).join("")}</div>`:""}
-   ${Object.keys(out.owned).length?`<div class="cbox"><h3>이미 만들어서 뺀 것 ✔</h3>${Object.entries(out.owned).map(([n,c])=>`<div class="ci">${rk(BY[n].r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><span class="qty">×${c}</span></div>`).join("")}</div>`:""}
-   <div class="sub" style="font-size:12px">※ 각 몬스터의 첫 번째 배합법 기준으로 맨 아래까지 풀어서 합친 거예요. 다른 배합법은 몬스터 창에서 확인하세요.</div>`:""}</div>`;
+  const {steps,done}=planOf();
+  const all=[...steps].map(([n,o])=>({n,...o}));
+  const scout=all.filter(x=>x.k==="scout"),mk=all.filter(x=>x.k!=="scout");
+  const tot=cart.length,fin=cart.filter(n=>made.has(n)).length;
+  const row=(x,i)=>{const m=BY[x.n];const ck=made.has(x.n);
+    return`<div class="ci"><button class="ck ${ck?"on":""}" data-cmk="${esc(x.n)}">${ck?"✔":""}</button>${i!=null?`<span class="stp">${i}</span>`:""}${rk(m.r)}<span class="nm" data-open="${esc(x.n)}">${esc(x.n)}</span>${x.c>1?`<span class="qty">×${x.c}</span>`:""}<span class="sub">${x.k==="scout"?(SCOUT[x.n]?"📍 "+esc(SCOUT[x.n]):"📍 스카우트 (장소 정보 없음)"):"🧪 "+esc(stepText(m,x.k,x.x))}</span></div>`};
+  panel.innerHTML=`<div class="ph"><h2>📋 배합 계획표</h2><button class="x" title="닫기">×</button></div><div class="pb">
+   <div class="cbox"><h3>목표 몬스터 (${fin}/${tot} 완료)</h3>${tot?`<div class="bar"><i style="width:${Math.round(fin/tot*100)}%"></i></div>`:""}${cart.length?cart.map(n=>{const m=BY[n];return`<div class="ci"><button class="ck ${made.has(n)?"on":""}" data-cmk="${esc(n)}">${made.has(n)?"✔":""}</button>${rk(m.r)}<span class="nm" data-open="${esc(n)}">${esc(n)}</span><button class="del" data-cdel="${esc(n)}">✕</button></div>`}).join(""):'<div class="sub">몬스터 창에서 <b>📋 계획에 담기</b>를 누르면, 만드는 순서를 단계별로 정리해줘요.</div>'}${cart.length?'<div style="margin-top:8px"><button class="btn" id="cartClr">전부 비우기</button></div>':""}</div>
+   ${tot?`${scout.length?`<div class="cbox"><h3>① 먼저 잡을 몬스터 (스카우트)</h3>${scout.map(x=>row(x,null)).join("")}</div>`:""}
+   <div class="cbox"><h3>② 이 순서대로 배합하세요</h3>${mk.length?mk.map((x,i)=>row(x,i+1)).join(""):'<div class="sub">배합할 게 없어요 🎉</div>'}</div>
+   ${Object.keys(done).length?`<div class="cbox"><h3>이미 만들어서 건너뛴 것 ✔</h3><div class="hv">${Object.entries(done).map(([n,c])=>`<span class="chip" data-open="${esc(n)}">${esc(n)}${c>1?" ×"+c:""}</span>`).join("")}</div></div>`:""}
+   <div class="sub" style="font-size:12px">※ 각 몬스터의 첫 번째 배합법 기준이에요. 칸을 눌러 ✔ 하면 "만들었어요"로 저장되고, 그 아래 재료는 자동으로 빠져요. 이름을 누르면 상세가 열려요.</div>`:""}</div>`;
   ov.classList.add("show");ov.scrollTop=0}
 // find tab
 function renderFind(){
