@@ -32,6 +32,7 @@ html.dark .vw-top,html.dark .vw-bar{background:var(--card)}
 .htools .bd{position:absolute;top:-7px;right:-6px;background:#d2453b;color:#fff;border-radius:999px;font-size:10px;min-width:16px;height:16px;line-height:16px;text-align:center;padding:0 3px}
 .prog{background:var(--w);border:1.5px solid #e6dcc4;border-radius:12px;padding:8px 12px;margin:0 2px 8px}.prog summary{cursor:pointer;font-weight:800;font-size:14px;list-style:none}.prog .pb2{height:9px;background:#eee3c8;border-radius:5px;overflow:hidden;margin:6px 0}.prog .pb2 u{display:block;height:100%;background:#2f5d3a}.prog .pr{display:flex;align-items:center;gap:6px;font-size:12.5px;margin:3px 0}.prog .pr span{width:74px;flex:none;font-weight:700}.prog .pr i{flex:1;height:6px;background:#eee3c8;border-radius:3px;overflow:hidden}.prog .pr u{display:block;height:100%;background:#4d8a4a}.prog .pr b{width:84px;text-align:right}.prog h4{margin:8px 0 2px;font-size:12px;color:var(--wood)}
 .rkn{flex:none;min-width:40px;font-weight:900;color:#b3541e;font-size:15px}.row .val{font-weight:800;color:var(--wood);font-size:13px}.row .nt{font-size:11px;color:#8a7a60;font-weight:400;margin-left:4px}
+.row.kb{outline:2.5px solid #e08a1e;background:#fff3d6}.kbn{flex:none;width:20px;height:20px;border-radius:50%;background:#e08a1e;color:#fff;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
 .countbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}.countbar .count{margin:0}
 #sortSel{border:1.5px solid var(--line);background:var(--w);color:var(--ink);border-radius:8px;padding:3px 6px;font-size:13px}
 .row .hrt{color:#e0457b;font-size:13px;margin-left:2px}
@@ -644,6 +645,20 @@ document.querySelector("#bk summary").onclick=e=>{e.preventDefault();document.ge
   saveMade();sv("dqm4fav",[...favs]);sv("dqm4have",[...have]);render();say(`불러왔어요! 보유 ${made.size} · 즐겨찾기 ${favs.size}`,1)}
  document.getElementById("bkIn").onclick=()=>imp(false);
  document.getElementById("bkRep").onclick=()=>{if(confirm("지금 기록을 지우고 코드 내용으로 바꿀까요?"))imp(true)};
+})();
+
+(function(){const L=document.getElementById("list");let kb=0;
+ const rows=()=>[...L.querySelectorAll(".row[data-n]")];
+ const mark=()=>{L.querySelectorAll(".kbn").forEach(x=>x.remove());const r=rows();r.forEach(x=>x.classList.remove("kb"));
+  if(!q.value||tab==="s"||tab==="f")return;if(kb>=r.length)kb=0;
+  r.forEach((x,i)=>{if(i<9){const b=document.createElement("span");b.className="kbn";b.textContent=i+1;x.insertBefore(b,x.firstChild)}});
+  if(r[kb]){r[kb].classList.add("kb")}};
+ new MutationObserver(()=>{kb=0;mark()}).observe(L,{childList:true});
+ const pick=i=>{const r=rows()[i];if(r){const o=r.querySelector(".ow");if(o)o.click()}};
+ q.addEventListener("keydown",e=>{if(tab==="s"||tab==="f"||!q.value)return;
+  if(e.altKey&&/^Digit[1-9]$/.test(e.code)){e.preventDefault();return pick(+e.code.slice(5)-1)}
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const n=rows().length;if(!n)return;kb=(kb+(e.key==="ArrowDown"?1:n-1))%n;mark();rows()[kb].scrollIntoView({block:"nearest"});return}
+  if(e.key==="Enter"&&!e.isComposing){e.preventDefault();pick(kb)}});
 })();
 </script>
 </body>
